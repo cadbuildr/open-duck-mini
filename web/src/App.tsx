@@ -132,7 +132,8 @@ function Print() {
       <h2>Print it on {print.plates} plates</h2>
       <p className="intro">
         {mass}, about {n0(print.time_h)} hours in total on a 256 mm bed, and {print.inserts["M3 standard"]} M3 heat-set
-        inserts. Times and weights are estimated from the part volumes.
+        inserts. Times and weights are estimated from the part volumes.{" "}
+        <a href={`${SITE.repo}/releases/latest`}>Download the plates and STLs</a>.
       </p>
       <div className="plates">
         {order.plates.map((p) => (

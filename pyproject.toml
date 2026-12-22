@@ -1,7 +1,7 @@
 [project]
 name = "open-duck"
 version = "0.1.0"
-description = "Parametric code-CAD model of the Open Duck Mini v2 biped robot with CADbuildr foundation and cadbuildr-motion."
+description = "The Open Duck Mini v2 biped robot, written in Python with CADbuildr."
 readme = "README.md"
 license = "Apache-2.0"
 requires-python = ">=3.11"
@@ -42,7 +42,7 @@ template = "robotics"
 dir = "site"
 
 [tool.cadbuildr.hub]
-description = "Open Duck Mini v2, the small bipedal robot, rebuilt as parametric code-CAD: printed parts, bought parts, wiring and a MuJoCo model, all generated from the robot tree."
+description = "Open Duck Mini v2, the small bipedal robot, rewritten in Python: change a dimension and the printed parts, parts list, wiring and simulation follow."
 preview = "preview.png"
 
 [[tool.cadbuildr.hub.showcase]]

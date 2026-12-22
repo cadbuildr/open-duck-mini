@@ -14,8 +14,9 @@ bill of materials, the print plates, the wiring and the simulation model all fol
 
 - **The robot, about 43 cm tall.** 14 Feetech STS3215 joints (5 per leg, 4 in the neck and head) and 2 SG90 antennas, with
   upstream's joint positions.
-- **35 printed parts, 47 pieces, laid out on 8 plates.** Each has its material, orientation and support settings in the
-  [print list](05_manufacturing/print_list.csv).
+- **35 printed parts, 47 pieces, laid out on 8 plates.** Download the plates, STLs and shopping lists from the
+  [latest release](https://github.com/cadbuildr/open-duck-mini/releases/latest). Material, orientation and supports are in
+  the [print list](05_manufacturing/print_list.csv).
 - **Everything to buy, by vendor**, in the [ordering guide](00_admin/ordering.md) and the [full BOM](06_bom/bom.csv).
 - **The wiring.** Every cable is routed on the robot, with [cut lengths and connectors](08_reports/harness/cables.csv).
 - **18 assembly steps**, generated from the assembly tree ([steps.json](07_assembly/steps.json)).
