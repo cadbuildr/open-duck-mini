@@ -34,7 +34,11 @@ build-backend = "hatchling.build"
 [tool.hatch.metadata]
 allow-direct-references = true
 
-# Hub project page (format: Hub projects showcase, 2026-12-10). Every path below is a committed file or folder.
+# The view that opens first in the CADbuildr workspace
+[tool.cadbuildr]
+entrypoint = "03_design/view_duck_hero.py"
+
+# Project page on the CADbuildr Hub. Every path below is a file or folder of this repo.
 [tool.cadbuildr.project]
 template = "robotics"
 
