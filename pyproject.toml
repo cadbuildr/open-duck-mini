@@ -1,0 +1,101 @@
+[project]
+name = "open-duck"
+version = "0.1.0"
+description = "Parametric code-CAD model of the Open Duck Mini v2 biped robot with CADbuildr foundation and cadbuildr-motion."
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.11"
+authors = [{ name = "CADbuildr Team" }]
+dependencies = [
+    "cadbuildr-foundation>=0.4.0,<0.5.0",
+    "numpy>=2",
+    # CADbuildr libraries not on PyPI yet: git sources in [tool.uv.sources]
+    "cadbuildr-motion",
+    "cadbuildr-robotics",
+    "cadbuildr-electronics",
+    "cadbuildr-stdlib",
+    "cadbuildr-bom",
+    "cadbuildr-fabrication",
+    "cadbuildr-vendor-feetech",
+]
+
+[project.optional-dependencies]
+checks = ["trimesh>=4", "scipy", "rtree", "manifold3d", "shapely", "networkx", "libigl"]
+sim = ["mujoco>=3.2"]
+
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/open_duck"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+# Hub project page (format: Hub projects showcase, 2026-12-10). Every path below is a committed file or folder.
+[tool.cadbuildr.project]
+template = "robotics"
+
+[tool.cadbuildr.project.site]
+dir = "site"
+
+[tool.cadbuildr.hub]
+description = "Open Duck Mini v2, the small bipedal robot, rebuilt as parametric code-CAD: printed parts, bought parts, wiring and a MuJoCo model, all generated from the robot tree."
+preview = "preview.png"
+
+[[tool.cadbuildr.hub.showcase]]
+title = "Renders"
+path = "renders/"
+description = "The duck standing, and with its shells off (03_design/view_duck.py, view_duck_open.py), in the CADbuildr Prototype viewer"
+
+[[tool.cadbuildr.hub.showcase]]
+title = "Bill of materials"
+path = "06_bom/bom.csv"
+description = "One line per part number: quantity, make or buy, material, mass, price, vendor"
+
+[[tool.cadbuildr.hub.showcase]]
+title = "Print list"
+path = "05_manufacturing/print_list.csv"
+description = "Every printed part with its profile, material, orientation, supports and quantity"
+
+[[tool.cadbuildr.hub.showcase]]
+title = "Mass properties"
+path = "08_reports/mass_properties.csv"
+description = "Mass and cost per part from the meshes and library data, heaviest first; total on the last line"
+
+[[tool.cadbuildr.hub.showcase]]
+title = "Cable routing"
+path = "08_reports/harness/cables.csv"
+description = "Every harness run routed on the robot: from and to ports, connectors, wire section, routed length, service loops, cut length"
+
+[[tool.cadbuildr.hub.showcase]]
+title = "Harness cut list"
+path = "08_reports/harness/cut_list.csv"
+description = "Wire to buy per section: cuts, total length, metres to order, cost"
+
+[[tool.cadbuildr.hub.showcase]]
+title = "Stand test"
+path = "08_reports/stand_sim.md"
+description = "MuJoCo stand test of the exported MJCF: 5 s at zero pose, tilt, CoM height, servo tracking and torque saturation"
+
+[[tool.cadbuildr.hub.showcase]]
+title = "Design review"
+path = "08_reports/review.md"
+description = "Structure, interference, fits, clearance, joint sweep, printability, mass and assembly checks: every evaluator and finding"
+
+[[tool.cadbuildr.hub.showcase]]
+title = "Upstream fidelity"
+path = "08_reports/upstream_iou.md"
+description = "Per-part volume IoU, Hausdorff and mean surface distance against upstream's print STLs at b23317a, whole-robot IoU at the zero pose, and why each part under 0.8 differs"
+
+[tool.uv.sources]
+cadbuildr-motion = { git = "https://github.com/cadbuildr/motion", tag = "v0.0.2" }
+cadbuildr-robotics = { git = "https://github.com/cadbuildr/robotics", tag = "v0.1.0" }
+cadbuildr-fabrication = { git = "https://github.com/cadbuildr/fabrication", tag = "v0.1.0" }
+# FEETECH parts (STS3215 case, horn, mounting pilots and mount interfaces)
+cadbuildr-vendor-feetech = { git = "https://hub.cadbuildr.com/git/cadbuildr/vendor-feetech.git", tag = "v0.2.1" }
+cadbuildr-stdlib = { git = "https://github.com/cadbuildr/stdlib", tag = "v0.6.1" }
+cadbuildr-electronics = { git = "https://github.com/cadbuildr/electronics", tag = "v0.5.0" }
+cadbuildr-bom = { git = "https://github.com/cadbuildr/bom", tag = "v0.3.0" }

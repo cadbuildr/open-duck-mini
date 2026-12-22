@@ -1,0 +1,8 @@
+out/
+.venv/
+build/
+__pycache__/
+*.pyc
+CADBUILDR.md
+.cadbuildr_code/
+node_modules/

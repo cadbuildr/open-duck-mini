@@ -1,0 +1,25 @@
+version: 1
+entry: view_duck_hero
+title: Open Duck Mini
+formats: [hero, square, gif]
+beats:
+  - orbit: { turns: 0.5, from: iso }
+    title: Open Duck Mini, written in Python
+    caption: A fork of the small bipedal robot by Antoine Pirrone and the Open Duck community.
+    duration: 2
+  - focus: { parts: ["OD-0601*", "ACRYLIC-DISC*", "OD-0631*", "OD-0632*"], from: iso, zoom: 1.2 }
+    title: Head
+    caption: The camera, the eyes, the speaker and two antennas on small servos.
+  - focus: { parts: ["OD-0410*", "OD-0411*", "OD-0414*", "OD-0415*", "OD-0420*", "OD-0421*", "OD-0422*"], from: left, zoom: 1.1 }
+    title: Legs
+    caption: Five servos in each leg, held between printed plates.
+  - explode:
+      groups:
+        - ["OD-0601*", "ACRYLIC-DISC*", "OD-062*", "OD-063*"]
+        - ["OD-0111*", "OD-0112*", "OD-0113*", "OD-0114*"]
+        - ["OD-0420*", "OD-0421*", "OD-0422*", "OD-0423*"]
+      distance: 0.4
+    title: Parts
+    caption: 35 printed parts, each drawn from the same Python model.
+    duration: 1.5
+  - orbit: { turns: 0.25, from: iso }

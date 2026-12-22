@@ -1,0 +1,36 @@
+part_number,name,qty,profile,material,layer_mm,nozzle_mm,perimeters,infill,orientation,supports
+OD-0101,"FRAME, TRUNK, LOWER",1,PLA 15%,PLA,0.2,0.4,3,0.15,-z face down,False
+OD-0102,"FRAME, TRUNK, UPPER",1,PLA 15%,PLA,0.2,0.4,3,0.15,-z face down (floor on the bed),True
+OD-0111,"SHELL, BODY, MIDDLE BOTTOM",1,PLA 15%,PLA,0.2,0.4,3,0.15,-z face down,False
+OD-0112,"SHELL, BODY, MIDDLE TOP",1,PLA 15%,PLA,0.2,0.4,3,0.15,+z face down,True
+OD-0113,"SHELL, BODY, FRONT",1,PLA 15%,PLA,0.2,0.4,3,0.15,+x face down,False
+OD-0114,"SHELL, BODY, BACK",1,PLA 15%,PLA,0.2,0.4,3,0.15,-x face down,False
+OD-0801,"BULKHEAD, BATTERY BAY",1,PLA 15%,PLA,0.2,0.4,3,0.15,x face down,False
+OD-0401,"BRACKET, HIP, UPPER",3,PLA 15%,PLA,0.2,0.4,3,0.15,+z face down (horn plate on the bed),False
+OD-0402,"BRACKET, HIP, LOWER",3,PLA 15%,PLA,0.2,0.4,3,0.15,-z face down (base on the bed),False
+OD-0211,"BRACKET, HIP PITCH",1,PLA 15%,PLA,0.2,0.4,3,0.15,+x face down (front plate on the bed),False
+OD-0414,"PLATE, THIGH, DRIVE SIDE",3,PLA 15%,PLA,0.2,0.4,3,0.15,plate face down,False
+OD-0415,"PLATE, THIGH, IDLER SIDE",3,PLA 15%,PLA,0.2,0.4,3,0.15,plate face down,False
+OD-0412,"SPACER, LEG, THIGH",3,PLA 15%,PLA,0.2,0.4,3,0.15,y face down,False
+OD-0216,"COVER, THIGH",1,PLA 15%,PLA,0.2,0.4,3,0.15,outer face down,False
+OD-0410,"PLATE, LEG, DRIVE SIDE",3,PLA 15%,PLA,0.2,0.4,3,0.15,plate face down,False
+OD-0411,"PLATE, LEG, IDLER SIDE",3,PLA 15%,PLA,0.2,0.4,3,0.15,plate face down,False
+OD-0413,"SPACER, LEG, SHIN",3,PLA 15%,PLA,0.2,0.4,3,0.15,y face down,False
+OD-0420,"FOOT, TOP",3,PLA 15%,PLA,0.2,0.4,3,0.15,"-z face down (deck on the bed), upright vertical",False
+OD-0421,"FOOT, SIDE",3,PLA 15%,PLA,0.2,0.4,3,0.15,-z face down,False
+OD-0422,"SOLE, FOOT",3,PLA 15%,PLA,0.2,0.4,3,0.15,-z face down,False
+OD-0423,"PAD, FOOT",3,TPU 40%,TPU 95A,0.2,0.4,2,0.4,-z face down,False
+OD-0311,"BRACKET, HIP PITCH",1,PLA 15%,PLA,0.2,0.4,3,0.15,+x face down (front plate on the bed),False
+OD-0316,"COVER, THIGH",1,PLA 15%,PLA,0.2,0.4,3,0.15,outer face down,False
+OD-0501,"PLATE, NECK, DRIVE SIDE",1,PLA 15%,PLA,0.2,0.4,3,0.15,plate face down,False
+OD-0502,"PLATE, NECK, IDLER SIDE",1,PLA 15%,PLA,0.2,0.4,3,0.15,plate face down,False
+OD-0510,"BRACKET, HEAD PITCH TO YAW",1,PLA 15%,PLA,0.2,0.4,3,0.15,back wall (−x face) down,True
+OD-0610,"BRACKET, HEAD YAW TO ROLL",1,PLA 15%,PLA,0.2,0.4,3,0.15,floor (−z face) down,True
+OD-0601,"SHELL, HEAD",1,PLA 15%,PLA,0.2,0.4,3,0.15,floor (−z face) down,True
+OD-0602,"BRACKET, HEAD ROLL",1,PLA 15%,PLA,0.2,0.4,3,0.15,top (+z face) down,False
+OD-0623,"CRADLE, ANTENNA SERVO",1,PLA 15%,PLA,0.2,0.4,3,0.15,ear face up,False
+OD-0621,"HOLDER, ANTENNA",1,PLA 15%,PLA,0.2,0.4,3,0.15,tray floor down (posed tilted in the head: the library picks the face),False
+OD-0631,ANTENNA,1,PLA 15%,PLA,0.2,0.4,3,0.15,along the bed,False
+OD-0624,"CRADLE, ANTENNA SERVO",1,PLA 15%,PLA,0.2,0.4,3,0.15,ear face up,False
+OD-0622,"HOLDER, ANTENNA",1,PLA 15%,PLA,0.2,0.4,3,0.15,tray floor down (posed tilted in the head: the library picks the face),False
+OD-0632,ANTENNA,1,PLA 15%,PLA,0.2,0.4,3,0.15,along the bed,False

@@ -1,0 +1,9 @@
+Open Duck Mini (CADbuildr edition)
+Copyright 2026 CADbuildr
+
+This project is a code-CAD re-implementation of Open Duck Mini v2
+(https://github.com/apirrone/Open_Duck_Mini), Copyright Antoine Pirrone and
+contributors, licensed under the Apache License, Version 2.0. Mechanical
+dimensions, the joint layout and the bill of materials follow the upstream
+v2 design (Onshape document 64074dfcfa379b37d8a47762). Upstream is a
+miniature take on Disney's BDX droid; this project is not affiliated with Disney.

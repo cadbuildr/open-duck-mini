@@ -1,0 +1,61 @@
+# Hub project layer for the Open Duck Mini (docs: https://documentation.cadbuildr.com/hub/project-templates).
+extends: robotics
+
+tables:
+  requirements:
+    label: Requirements
+    path: requirements/requirements.csv
+    key: id
+    title: statement
+    parent: parent
+    method: method
+    rationale: rationale
+    group: category
+    column_labels: { id: Id, statement: Requirement, method: Verification, check: Proved by }
+  bom:
+    label: BOM
+    path: 06_bom/bom.csv
+    key: part_number
+    title: description
+    group: make
+    column_labels:
+      item: Find no.
+      part_number: Part number
+      qty: Qty
+      make: Make or buy
+      unit_mass_g: Unit mass (g)
+      unit_usd: Unit price (USD)
+      ext_usd: Extended (USD)
+      subassembly: Subassembly
+      used_by: Used by
+  print_list:
+    label: Print list
+    path: 05_manufacturing/print_list.csv
+    key: part_number
+    title: name
+    group: material
+    column_labels: { part_number: Part number, layer_mm: Layer (mm), nozzle_mm: Nozzle (mm) }
+
+views:
+  - { view: catalog, table: print_list, title: Print list }
+
+# Model ids are the entry files' stems: `cadbuildr artifact build` gives a
+# manifest entry the same id, so a story's `entry:`, the 3D tab and the site
+# name a model the same way. The full robot comes first (the default).
+models:
+  view_duck_hero: { title: Open Duck Mini v2, file: 03_design/view_duck_hero.py }
+  view_duck: { title: Full robot, file: 03_design/view_duck.py }
+  view_leg: { title: Left leg, file: 03_design/view_leg.py }
+  view_head: { title: Head, file: 03_design/view_head.py }
+  view_trunk: { title: Trunk, file: 03_design/view_trunk.py }
+
+guidance: |
+  Everything here is generated from the robot tree in `src/open_duck/` (`build_robot()`); never edit generated files by hand.
+  When you add or change a part: give it a part number (`OD-xxxx`; one volume per part number), then regenerate the mesh
+  dump (the Prototype's mesh export, see README), the BOM, print list and steps (`scripts/publish/publish_project.py`), and the order pack
+  (`scripts/order/make_order.py --doc 00_admin/ordering.md`), so the part has its rows in `06_bom/bom.csv` and
+  `05_manufacturing/print_list.csv`. Then rerun `scripts/cad/review.py --report` and commit `08_reports/review.md`.
+  A bought part with no vendor in the library data needs a `PACKS` entry in `src/open_duck/order.py`.
+  A departure from upstream b23317a gets a row in `00_admin/decisions.md`. Heavy jobs (mesh, review, sim) take
+  minutes: run each with a `timeout`.
+  Requirements are in `requirements/requirements.csv`; the `check` column names the script and report that proves each one.

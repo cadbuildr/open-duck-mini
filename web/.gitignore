@@ -1,0 +1,3 @@
+node_modules/
+# built from the repo by scripts/publish/site_data.py (npm run data, run by dev / build)
+src/data/site.json
