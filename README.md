@@ -1,7 +1,7 @@
 # Open Duck Mini, CADbuildr edition
 
-A fork of [Open Duck Mini v2](https://github.com/apirrone/Open_Duck_Mini), the small bipedal robot by Antoine Pirrone and
-the Open Duck community, with the whole mechanical design rewritten as Python. Change a dimension and the parts, the
+[Open Duck Mini v2](https://github.com/apirrone/Open_Duck_Mini), the small bipedal robot by Antoine Pirrone and the Open
+Duck community, with the whole mechanical design rebuilt as Python code by [CADbuildr](https://cadbuildr.com). Change a dimension and the parts, the
 bill of materials, the print plates, the wiring and the simulation model all follow.
 
 ![Open Duck Mini, rendered in CADbuildr Prototype](preview.png)
@@ -24,8 +24,8 @@ bill of materials, the print plates, the wiring and the simulation model all fol
 
 ## How close is it to upstream?
 
-The joints, servo positions and shell shapes are measured from the upstream meshes, and every printed part is compared with
-upstream's print file by volume overlap (IoU: 1.0 is identical). The table is in
+The joints, servo positions and shell shapes are measured from the upstream meshes, and 33 of the 35 printed parts are compared
+with an upstream file by volume overlap (IoU: 1.0 is identical). The table is in
 [upstream_iou.md](08_reports/upstream_iou.md), with the reason for each part that differs on purpose. The main ones:
 
 - The head shell and its bottom sheet are one closed print.
@@ -82,6 +82,6 @@ uv run python scripts/review/compare_upstream.py out/meshes.json                
 
 ## Credits and license
 
-The robot is the work of [Antoine Pirrone](https://github.com/apirrone) and the Open Duck community, Apache-2.0. This fork
+The robot is the work of [Antoine Pirrone](https://github.com/apirrone) and the Open Duck community, Apache-2.0. This version
 is Apache-2.0 too; see [LICENSE](LICENSE) and [NOTICE](NOTICE). No upstream file is copied here: the geometry is rebuilt
 from measurements.
