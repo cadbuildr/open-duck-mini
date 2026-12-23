@@ -14,7 +14,7 @@ function Hero() {
       <div className="hero-text">
         <h1>Open Duck Mini, written in Python</h1>
         <p className="lead">
-          A fork of the Open Duck Mini v2 where every part is code. Change a number, and the parts, the print plates, the
+          The Open Duck Mini v2 rebuilt so that every part is code. Change a number, and the parts, the print plates, the
           wiring and the simulation model change with it.
         </p>
         <p className="actions">

@@ -5,7 +5,7 @@ formats: [hero, square, gif]
 beats:
   - orbit: { turns: 0.5, from: iso }
     title: Open Duck Mini, written in Python
-    caption: A fork of the small bipedal robot by Antoine Pirrone and the Open Duck community.
+    caption: The small bipedal robot by Antoine Pirrone and the Open Duck community, rebuilt as code.
     duration: 2
   - focus: { parts: ["OD-0601*", "ACRYLIC-DISC*", "OD-0631*", "OD-0632*"], from: iso, zoom: 1.2 }
     title: Head
