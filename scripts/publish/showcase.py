@@ -13,7 +13,7 @@ from pathlib import Path
 from cadbuildr.motion.massprops import build_sheet
 from cadbuildr.motion.meshes import load_mesh_dump
 
-from open_duck.harness import build_harness
+from open_duck.harness import build_harness, purchase_rows
 from open_duck.robot import build_robot
 from open_duck.sources import SOURCES
 
@@ -24,7 +24,13 @@ ap = argparse.ArgumentParser()
 ap.add_argument("meshes")
 a = ap.parse_args()
 
-build_harness(build_robot()).write(str(OUT / "harness"))
+bus = build_harness(build_robot())
+bus.write(str(OUT / "harness"))
+buy = purchase_rows(bus)
+with open(OUT / "harness" / "harness_bom.csv", "w", newline="") as f:
+    w = csv.DictWriter(f, fieldnames=list(buy[0]))
+    w.writeheader()
+    w.writerows(buy)
 
 ms = load_mesh_dump(a.meshes)
 s = build_sheet(ms, {k: v for k, v in SOURCES.items() if k in ms})

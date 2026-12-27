@@ -220,15 +220,40 @@ HEAD = dict(
     wall=2.4,
 )
 
-# head shell faces, measured from the upstream head mesh (scripts/cad/head_sections.py checks them): every wall is flat
-# and leans in linearly with z, and one sloped plane cuts the crown at the back. Offsets are at z = 185.
+# The head is a convex box of flat faces: front, two front corners, two long sides, back, a sloped back and the crown.
+# Each is (unit normal, distance from the origin) of upstream's head.stl (commit UPSTREAM) in the robot frame, y >= 0
+# half; the other half is its mirror. The skins are these faces moved in by ``wall``.
 HEAD_FACES = dict(
-    z_ref=185.0,
-    cheek_y=(95.29, -0.3643),  # half width beside the face, change per mm of z
-    side=(79.24, 0.2811, -0.2529),  # tapering side wall: y = a + b x + c (z - z_ref)
-    back_x=(-97.23, 0.1680),
-    crown=(-70.55, 218.0, 4.5),  # sloped crown: x = x0 + k (z - z0)
+    front=((1.0, 0.0, 0.0), 100.95), corner=((0.0, 0.9397, 0.3420), 152.75), side=((-0.2631, 0.9354, 0.2362), 117.75),
+    back=((-0.9864, 0.0, 0.1642), 126.6), slope=((-0.2169, 0.0, 0.9762), 228.1),
 )
+# plate on the head floor, at the edge of the opening: the neck sleeve's adhesive tie mount (12.7 square) sits on it
+HEAD_TIE = dict(x=(-37.5, -22.5), y=(48.0, 51.2), top=198.0, cable=(-30.0, 40.6, 195.0))
+HEAD_BEVEL = 1.0  # upstream's bevel round the floor and the crown
+
+
+def head_outline(z: float, inset: float = 0.0, bevel: float = 0.0) -> list[tuple[float, float]]:
+    """Half outline (y >= 0, front to back) of the head at height ``z``, its faces moved in by ``inset``, and the
+    upright ones by ``bevel`` more (the sloped back runs straight into the crown, as upstream's does).
+    Always the same three corners, so a ruled loft between two outlines has flat faces."""
+    def line(name):
+        (nx, ny, nz), d = HEAD_FACES[name]
+        return nx, ny, d - inset - (0.0 if name == "slope" else bevel) - nz * z
+
+    def meet(p, q):
+        det = p[0] * q[1] - p[1] * q[0]
+        return ((p[2] * q[1] - p[1] * q[2]) / det, (p[0] * q[2] - p[2] * q[0]) / det)
+
+    rear = min((line("back"), line("slope")), key=lambda f: f[2] / -f[0])  # whichever wall comes first at this height
+    return [meet(line("front"), line("corner")), meet(line("corner"), line("side")), meet(line("side"), rear)]
+
+
+def head_knee(inset: float = 0.0) -> float:
+    """Height where the back wall meets the sloped back."""
+    (ax, _, az), a = HEAD_FACES["back"]
+    (bx, _, bz), b = HEAD_FACES["slope"]
+    return (ax * (b - inset) - bx * (a - inset)) / (ax * bz - bx * az)
+
 
 # ----------------------------------------------------------------------------------------------- names
 PN = "OD"

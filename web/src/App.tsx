@@ -182,6 +182,14 @@ function Buy() {
             </ul>
           </details>
         ))}
+        <details>
+          <summary><span>Cables, plugs and ties</span><span>not in the total</span></summary>
+          <ul>
+            {order.wiring.map((w) => (
+              <li key={w.part_number}>{w.need} × {w.item} ({w.part_number}){w.detail && w.detail !== w.part_number ? `, ${w.detail}` : ""}</li>
+            ))}
+          </ul>
+        </details>
       </div>
     </section>
   );

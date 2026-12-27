@@ -159,6 +159,21 @@ def hip_fasteners(tag: str):
 
 
 # ============================================================================================ pelvis
+PLUG_ROOM_R = 11.0  # the servo's two bus sockets start 11.3 from its output axis (purchased.BUS_X − half a plug)
+
+
+def _plug_room(part, sv: ServoSite, lo: float, hi: float):
+    """Cut everything of ``part`` that could stand in front of the servo's two bus sockets, between world ``lo`` and
+    ``hi`` along the output axis: the half on the sockets' side, outside a Ø22 hub round the axis. The part turns about
+    that axis, so a round hub keeps the plugs and their wires free over the joint's whole range."""
+    i = sv.axis_index()
+    u, v = (k for k in range(3) if k != i)
+    arc = [(PLUG_ROOM_R * math.cos(math.radians(t)), PLUG_ROOM_R * math.sin(math.radians(t))) for t in range(0, 181, 15)]
+    pts = [(40.0, 0.0), (40.0, 40.0), (-40.0, 40.0), (-40.0, 0.0)] + arc[::-1]  # (across, toward the sockets)
+    world = [sv.at(0, l, w) for w, l in pts]
+    geom.prism(part, i, [(q[u], q[v]) for q in world], lo, hi, cut=True)
+
+
 def pelvis(side: str) -> "Part":
     """Hip-pitch bracket: plates on the roll horns (drive +x, idler −x), a wall, and a cradle round the pitch
     servo's far end. Mirrored left / right."""
@@ -182,6 +197,7 @@ def pelvis(side: str) -> "Part":
     box(p, (xb0, ya2, zc - 13.0), (xb1, yb2, zc + 13.0), r=3.0)
     ya3, yb3 = sorted((yc + s * 16.0, yc + s * 32.4))
     box(p, (xb0, ya3, zl), (xb1, yb3, zc + 5.0))
+    _plug_room(p, roll, xb0 - 0.1, xb1 + 0.1)  # the roll servo's bus plugs, over the roll range
     geom.cyl(p, roll.O, 0, 9.5, xb1 - 0.01, roll.a_coord(STS["idler_horn"][0]))  # boss into the idler recess
     # wall between the roll servo and the thigh, joining the plates
     wy0, wy1 = sorted((yc + s * 27.4, yc + s * 32.4))
@@ -189,6 +205,10 @@ def pelvis(side: str) -> "Part":
     box(p, (-20.0, wy0, zl), (xf0 + 5.0, wy1, zh))
     # the thigh plate's horn-screw heads turn on a 14 mm circle round the pitch axis 0.7 off this wall: a Ø21 recess
     geom.cyl(p, pitch.O, 1, 10.5, yc + s * 29.5, yc + s * 32.5, cut=True)
+    # the pitch servo's bus plugs go in through this wall
+    lo, hi = pitch.box((0.0, 1.0), (10.6, 18.0), (-10.6, 10.6))
+    wa, wb = sorted((yc + s * 27.3, yc + s * 32.5))
+    box(p, (lo[0], wa, lo[2]), (hi[0], wb, hi[2]), cut=True)
     # cradle round the pitch servo's far end (W faces = ±z), from the wall to the outer tab
     cy0, cy1 = sorted((yc + s * 27.4, yo))
     for z0, z1 in ((zl, zl + PLATE), (zh - PLATE, zh)):
@@ -612,6 +632,7 @@ PAD_TOP = ((-72.7, 69.5), (29.2, 110.2))
 DECK_SLOTS = ((-54.0, -47.6), (-4.0, 2.4))  # through the top's deck, y 80 … 99.8
 SOLE_SCREWS = ((-45.3, 89.4), (-5.3, 89.4))  # pad → sole, M3 x 6 from below into sole inserts (upstream)
 DECK_SCREWS = ((-58.0, 89.5), (8.0, 89.5), (-20.0, 96.0))  # sole → deck, M3 x 10 into deck inserts
+WIRE_HOLE = (-20.0, -168.4)  # (x, z) in both uprights, above the deck: the leg's wire enters on the inner side of either foot
 SWITCH = dict(c=(-20.0, 82.0), l=19.8, w=6.4, h=10.2)  # SS-10 micro switch, lying, lever down through the sole
 
 
@@ -645,6 +666,7 @@ def foot_parts():
     geom.prism(side, 1, END_XZ, SKIRT["side"][0][0], split_y)
     _skirt(side, *SKIRT["side"], -1)
     geom.prism(side, 1, UPRIGHT, y_idler - PLATE - 1.0, y_idler)
+    _plug_room(side, ANKLE, y_idler - PLATE - 1.1, y_idler + 0.1)  # the ankle servo's bus plug, over the ankle range
     geom.cyl(side, ANKLE.O, 1, 9.5, y_idler - 0.01, ANKLE.a_coord(STS["idler_horn"][0]))
     horn_holes(side, ANKLE, STS["idler_horn"][0] - PLATE - 1.4, STS["idler_horn"][0] + 0.1, cbore_from=STS["idler_horn"][0] - PLATE + 0.6)
     box(side, (FOOT_X[0] + 3, split_y - 0.3, DECK_Z1 - 0.01), (FOOT_X[1] - 15, split_y, DECK_Z1 + 0.01))
@@ -671,6 +693,8 @@ def foot_parts():
     geom.cyl(pad, (SWITCH_PIN[0], SWITCH_PIN[1], 0), 2, 2.0, PAD_Z[0] - 0.1, PAD_Z[1], cut=True)  # plunger to the ground
     for part in (top, side):  # the switch's solder terminals stand up out of the pocket (wires leave here)
         box(part, (sw_lo[0], sy - 1.5, SOLE_Z[1] - 0.01), (sw_hi[0], sy + 1.5, SWITCH_TOP + 8.0), cut=True)
+    for part, (lo, hi) in ((side, (SKIRT["side"][0][0], y_idler)), (top, (y_drive, SKIRT["top"][0][1]))):
+        geom.cyl(part, (WIRE_HOLE[0], 0, WIRE_HOLE[1]), 1, 3.0, lo - 0.1, hi + 0.1, cut=True)  # the switch's wire comes in
     for x, y in SOLE_SCREWS:  # pad → sole: 2 × M3 x 6 from below, heads in 5 mm counterbores (upstream)
         m3 = (x, y, 0)
         geom.cyl(pad, m3, 2, FDM["m3_clear"] / 2, PAD_Z[0] - 0.1, PAD_Z[1] + 0.1, cut=True)

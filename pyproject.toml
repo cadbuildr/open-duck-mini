@@ -1,6 +1,6 @@
 [project]
 name = "open-duck"
-version = "0.1.0"
+version = "0.2.0"
 description = "The Open Duck Mini v2 biped robot, written in Python with CADbuildr."
 readme = "README.md"
 license = "Apache-2.0"
@@ -12,11 +12,15 @@ dependencies = [
     # CADbuildr libraries not on PyPI yet: git sources in [tool.uv.sources]
     "cadbuildr-motion",
     "cadbuildr-robotics",
-    "cadbuildr-electronics",
+    "cadbuildr-electronics>=0.7.8,<0.8",
     "cadbuildr-stdlib",
-    "cadbuildr-bom",
+    "cadbuildr-bom>=0.3,<0.4",  # PyPI: its git tag pins foundation 0.4.1, the Adafruit boards need 0.4.2
     "cadbuildr-fabrication",
     "cadbuildr-vendor-feetech",
+    # the boards, which left electronics after 0.5: the CADbuildr package index
+    "cadbuildr-vendor-raspberrypi>=0.2,<0.3",
+    "cadbuildr-vendor-adafruit>=0.4,<0.5",
+    "cadbuildr-vendor-waveshare>=0.2,<0.3",
 ]
 
 [project.optional-dependencies]
@@ -94,6 +98,11 @@ title = "Upstream fidelity"
 path = "08_reports/upstream_iou.md"
 description = "Per-part volume IoU, Hausdorff and mean surface distance against upstream's print STLs at b23317a, whole-robot IoU at the zero pose, and why each part under 0.8 differs"
 
+[[tool.uv.index]]
+name = "cadbuildr-hub"
+url = "https://hub.cadbuildr.com/pypi/cadbuildr/simple/"
+explicit = true
+
 [tool.uv.sources]
 cadbuildr-motion = { git = "https://github.com/cadbuildr/motion", tag = "v0.0.2" }
 cadbuildr-robotics = { git = "https://github.com/cadbuildr/robotics", tag = "v0.1.0" }
@@ -101,5 +110,7 @@ cadbuildr-fabrication = { git = "https://github.com/cadbuildr/fabrication", tag 
 # FEETECH parts (STS3215 case, horn, mounting pilots and mount interfaces)
 cadbuildr-vendor-feetech = { git = "https://hub.cadbuildr.com/git/cadbuildr/vendor-feetech.git", tag = "v0.2.1" }
 cadbuildr-stdlib = { git = "https://github.com/cadbuildr/stdlib", tag = "v0.6.1" }
-cadbuildr-electronics = { git = "https://github.com/cadbuildr/electronics", tag = "v0.5.0" }
-cadbuildr-bom = { git = "https://github.com/cadbuildr/bom", tag = "v0.3.0" }
+cadbuildr-electronics = { git = "https://github.com/cadbuildr/electronics", tag = "v0.7.8" }
+cadbuildr-vendor-raspberrypi = { index = "cadbuildr-hub" }
+cadbuildr-vendor-adafruit = { index = "cadbuildr-hub" }
+cadbuildr-vendor-waveshare = { index = "cadbuildr-hub" }

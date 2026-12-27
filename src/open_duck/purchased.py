@@ -6,7 +6,7 @@ Missing or inaccurate library parts are temporary stand-ins: their part number e
 
 from __future__ import annotations
 
-from cadbuildr.foundation import Part
+from cadbuildr.foundation import Part, make_anchor
 from cadbuildr.motion.fasteners import Site, place_screw
 from cadbuildr.robotics import BusServo, FeetechHorn
 from cadbuildr.stdlib.fasteners.inserts.heat_set_insert_part import HeatSetInsert
@@ -80,6 +80,9 @@ def _name_components(asm, pn: str, mod: str, mass_g: float):
                    f"part of {pn} {mod} (bought as one board)")
 
 
+BUS_X, BUS_Y = 13.4, 5.05  # STS3215 bus sockets, from the output axis and from the middle of the case
+
+
 def _feetech(part: Part, pn: str, title: str, mass_g: float, price: float | None, sku: str) -> None:
     """Name and register a Feetech part with the part data of ``cadbuildr-vendor-feetech``'s catalog."""
     row = _FT_CAT.STS3215_ROW
@@ -98,6 +101,12 @@ def sts3215(sv: ServoSite, label: str) -> Part:
     _feetech(s, "STS3215", f"SERVO, {label}", float(row.specs.get("mass_g", 55.0)), 20.0, row.sku)
     _step_case(s)
     _mount_pilots(s)
+    _bus_sockets(s)
+    # Both bus sockets (Molex 5264, 3 pins at 2.5) open through the bottom face, the side away from the drive horn:
+    # Feetech's STS3215 drawing puts the pin row 13.4 from the output axis and the sockets 5.05 either side of the
+    # middle, ground towards +y in both. Upstream's bottom-case mesh is open at the same place.
+    for name, y in (("socket_1", -BUS_Y), ("socket_2", BUS_Y)):
+        s.add_anchor(make_anchor(name, (s.shaft_dx - BUS_X, y, 0.0), z_axis=(0.0, 0.0, -1.0), x_axis=(0.0, 1.0, 0.0)))
     return place_local(s, sv.O, neg(sv.L), sv.A, (s.shaft_dx, 0.0, s.spec["body_h"]))
 
 
@@ -112,6 +121,16 @@ def _step_case(s: Part) -> None:
                        ((-X, -Y, z0), (X, -w, z1)), ((-X, w, z0), (X, Y, z1))):
             if all(hi[i] > lo[i] + 1e-6 for i in range(3)):
                 box(s, lo, hi, cut=True)
+
+
+def _bus_sockets(s: Part) -> None:
+    """Open the two bus sockets where Feetech's drawing has them (``BUS_X``, ``BUS_Y``), one Molex 5264 housing each, and
+    close the two the library's servo has in its end face instead."""
+    H, L, dx = s.spec["body_h"], s.spec["body_l"], s.shaft_dx
+    for y in (-BUS_Y, BUS_Y):
+        side = 5.0 if y > 0 else -5.0
+        box(s, (-L / 2, side - 3.6, H - 10.1), (-L / 2 + 1.7, side + 3.6, H - 3.9))
+        box(s, (dx - BUS_X - 2.05, y - 4.15, -0.1), (dx - BUS_X + 2.05, y + 4.15, 8.0), cut=True)
 
 
 def _mount_pilots(s: Part) -> None:

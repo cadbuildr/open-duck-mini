@@ -1,9 +1,9 @@
 {
  "printer": "Bambu Lab P1S",
  "builds": 1,
- "mesh_dump": "meshes.json",
+ "mesh_dump": "duck_meshes.json",
  "envelope_mm": [
-  255.0,
+  254.9,
   246.1,
   517.6
  ],
@@ -45,10 +45,10 @@
      "file": "print/plates/plate_02_pla_white.3mf",
      "group": "PLA white 0.2mm",
      "parts": 5,
-     "fill_pct": 74,
+     "fill_pct": 73,
      "height_mm": 59.4,
-     "filament_g": 376.0,
-     "time_h": 9.46,
+     "filament_g": 380.2,
+     "time_h": 9.56,
      "source": "volume-estimate"
     },
     {
@@ -68,9 +68,9 @@
      "group": "PLA white 0.2mm",
      "parts": 6,
      "fill_pct": 61,
-     "height_mm": 45.5,
-     "filament_g": 255.2,
-     "time_h": 6.46,
+     "height_mm": 41.8,
+     "filament_g": 253.8,
+     "time_h": 6.42,
      "source": "volume-estimate"
     },
     {
@@ -80,8 +80,8 @@
      "parts": 11,
      "fill_pct": 57,
      "height_mm": 46.0,
-     "filament_g": 239.0,
-     "time_h": 6.06,
+     "filament_g": 238.7,
+     "time_h": 6.05,
      "source": "volume-estimate"
     },
     {
@@ -102,8 +102,8 @@
      "parts": 7,
      "fill_pct": 24,
      "height_mm": 48.0,
-     "filament_g": 115.5,
-     "time_h": 2.98,
+     "filament_g": 113.1,
+     "time_h": 2.92,
      "source": "volume-estimate"
     },
     {
@@ -120,7 +120,7 @@
    ],
    "oversize": [],
    "filament_g_by_material": {
-    "PLA": 1560.8,
+    "PLA": 1560.9,
     "TPU": 40.0
    },
    "time_h": 43.4,
@@ -285,13 +285,13 @@
    "orientation": "-Z face down",
    "size_mm": "125 x 101 x 41",
    "supports": "buildplate",
-   "overhang_mm2": "4350.0",
+   "overhang_mm2": "4268.0",
    "brim": "no",
    "inserts": "",
    "inserts_total": "0",
    "fits": "Bambu Lab A1 Bambu Lab P1S Bambu Lab X1C Prusa MK4S",
-   "filament_g": "90.4",
-   "time_h": "2.25",
+   "filament_g": "90.1",
+   "time_h": "2.24",
    "estimate": "volume-estimate",
    "stl": "print/stl/OD-0102_frame_trunk_upper.stl",
    "3mf": "print/3mf/OD-0102_frame_trunk_upper.3mf",
@@ -415,13 +415,13 @@
    "orientation": "+X face down",
    "size_mm": "86 x 31 x 48",
    "supports": "yes",
-   "overhang_mm2": "980.0",
+   "overhang_mm2": "838.0",
    "brim": "no",
    "inserts": "",
    "inserts_total": "0",
    "fits": "Bambu Lab A1 Bambu Lab P1S Bambu Lab X1C Prusa MK4S",
-   "filament_g": "32.1",
-   "time_h": "0.8",
+   "filament_g": "30.9",
+   "time_h": "0.77",
    "estimate": "volume-estimate",
    "stl": "print/stl/OD-0211_bracket_hip_pitch_left.stl",
    "3mf": "print/3mf/OD-0211_bracket_hip_pitch_left.3mf",
@@ -467,13 +467,13 @@
    "orientation": "+X face down",
    "size_mm": "86 x 31 x 48",
    "supports": "yes",
-   "overhang_mm2": "980.0",
+   "overhang_mm2": "839.0",
    "brim": "no",
    "inserts": "",
    "inserts_total": "0",
    "fits": "Bambu Lab A1 Bambu Lab P1S Bambu Lab X1C Prusa MK4S",
-   "filament_g": "32.0",
-   "time_h": "0.8",
+   "filament_g": "30.8",
+   "time_h": "0.77",
    "estimate": "volume-estimate",
    "stl": "print/stl/OD-0311_bracket_hip_pitch_right.stl",
    "3mf": "print/3mf/OD-0311_bracket_hip_pitch_right.3mf",
@@ -727,7 +727,7 @@
    "orientation": "-Z face down",
    "size_mm": "103 x 35 x 46",
    "supports": "yes",
-   "overhang_mm2": "2996.0",
+   "overhang_mm2": "3015.0",
    "brim": "no",
    "inserts": "3x M3 standard",
    "inserts_total": "6",
@@ -751,15 +751,15 @@
    "layer_height_mm": "0.2",
    "mirror_of": "",
    "orientation": "-Z face down",
-   "size_mm": "103 x 12 x 46",
+   "size_mm": "103 x 12 x 42",
    "supports": "yes",
-   "overhang_mm2": "1179.0",
+   "overhang_mm2": "1198.0",
    "brim": "no",
    "inserts": "",
    "inserts_total": "0",
    "fits": "Bambu Lab A1 Bambu Lab P1S Bambu Lab X1C Prusa MK4S",
-   "filament_g": "46.5",
-   "time_h": "1.16",
+   "filament_g": "45.0",
+   "time_h": "1.12",
    "estimate": "volume-estimate",
    "stl": "print/stl/OD-0421_foot_side.stl",
    "3mf": "print/3mf/OD-0421_foot_side.3mf",
@@ -907,15 +907,15 @@
    "layer_height_mm": "0.2",
    "mirror_of": "",
    "orientation": "-Z face down",
-   "size_mm": "200 x 198 x 59",
+   "size_mm": "200 x 197 x 59",
    "supports": "buildplate",
-   "overhang_mm2": "25136.0",
+   "overhang_mm2": "25108.0",
    "brim": "no",
    "inserts": "",
    "inserts_total": "0",
    "fits": "Bambu Lab A1 Bambu Lab P1S Bambu Lab X1C Prusa MK4S",
-   "filament_g": "278.8",
-   "time_h": "6.94",
+   "filament_g": "282.8",
+   "time_h": "7.04",
    "estimate": "volume-estimate",
    "stl": "print/stl/OD-0601_shell_head.stl",
    "3mf": "print/3mf/OD-0601_shell_head.3mf",
@@ -1173,10 +1173,10 @@
    "file": "print/plates/plate_02_pla_white.3mf",
    "group": "PLA white 0.2mm",
    "parts": "5",
-   "fill_pct": "74",
+   "fill_pct": "73",
    "height_mm": "59.4",
-   "filament_g": "376.0",
-   "time_h": "9.46",
+   "filament_g": "380.2",
+   "time_h": "9.56",
    "source": "volume-estimate"
   },
   {
@@ -1196,9 +1196,9 @@
    "group": "PLA white 0.2mm",
    "parts": "6",
    "fill_pct": "61",
-   "height_mm": "45.5",
-   "filament_g": "255.2",
-   "time_h": "6.46",
+   "height_mm": "41.8",
+   "filament_g": "253.8",
+   "time_h": "6.42",
    "source": "volume-estimate"
   },
   {
@@ -1208,8 +1208,8 @@
    "parts": "11",
    "fill_pct": "57",
    "height_mm": "46.0",
-   "filament_g": "239.0",
-   "time_h": "6.06",
+   "filament_g": "238.7",
+   "time_h": "6.05",
    "source": "volume-estimate"
   },
   {
@@ -1230,8 +1230,8 @@
    "parts": "7",
    "fill_pct": "24",
    "height_mm": "48.0",
-   "filament_g": "115.5",
-   "time_h": "2.98",
+   "filament_g": "113.1",
+   "time_h": "2.92",
    "source": "volume-estimate"
   },
   {
@@ -1826,6 +1826,140 @@
    "currency": "USD",
    "lead_time_days": "",
    "url": "https://www.waveshare.com/bus-servo-adapter-a.htm"
+  }
+ ],
+ "wiring": [
+  {
+   "part_number": "WIRE-3C-24AWG-RIBBON",
+   "item": "servo-3c-awg24 cable",
+   "need": 1,
+   "detail": "0.5 m for 3 cuts (BUS-Y:50 BUS-N1:130 BUS-R1:115)"
+  },
+  {
+   "part_number": "SIL-18AWG-PAIR",
+   "item": "silicone-2c-awg18 cable",
+   "need": 1,
+   "detail": "0.5 m for 3 cuts (PWR-BAT:45 PWR-BMS:95 PWR-SERVO:65)"
+  },
+  {
+   "part_number": "SIL-20AWG-PAIR",
+   "item": "silicone-2c-awg20 cable",
+   "need": 1,
+   "detail": "1.0 m for 2 cuts (PWR-CHG:15 PWR-HEAD:460)"
+  },
+  {
+   "part_number": "SIL-22AWG-PAIR",
+   "item": "silicone-2c-awg22 cable",
+   "need": 1,
+   "detail": "0.5 m for 1 cuts (PWR-PI:115)"
+  },
+  {
+   "part_number": "hookup-5c-awg28",
+   "item": "hookup-5c-awg28 cable",
+   "need": 1,
+   "detail": "0.5 m for 2 cuts (AMP:205 MIC:165)"
+  },
+  {
+   "part_number": "UL1007-28AWG-2C",
+   "item": "hookup-2c-awg28 cable",
+   "need": 2,
+   "detail": "2.0 m for 5 cuts (SPK:105 EYE-L:75 FOOT-L:680 EYE-R:165 FOOT-R:720)"
+  },
+  {
+   "part_number": "FFC-22P-0.5-200MM",
+   "item": "FFC 22-pin 0.5 mm (Pi Zero camera)",
+   "need": 1,
+   "detail": "FFC-22P-0.5-200MM"
+  },
+  {
+   "part_number": "FT-5264-3P-100MM",
+   "item": "Feetech bus servo lead, 5264-3P both ends",
+   "need": 6,
+   "detail": "FT-5264-3P-100MM"
+  },
+  {
+   "part_number": "FT-5264-3P-150MM",
+   "item": "Feetech bus servo lead, 5264-3P both ends",
+   "need": 6,
+   "detail": "FT-5264-3P-150MM"
+  },
+  {
+   "part_number": "STEMMA-QT-400MM",
+   "item": "STEMMA QT / Qwiic cable, JST SH 4P",
+   "need": 1,
+   "detail": "STEMMA-QT-400MM"
+  },
+  {
+   "part_number": "USB-MICRO-CABLE-500MM",
+   "item": "USB micro-B cable",
+   "need": 1,
+   "detail": "USB-MICRO-CABLE-500MM"
+  },
+  {
+   "part_number": "50-37-5033",
+   "item": "Feetech bus servo plug, Molex 5264 3P 2.5 mm",
+   "need": 3,
+   "detail": "feetech-3p"
+  },
+  {
+   "part_number": "DUPONT-1X7",
+   "item": "Dupont 2.54 mm 1x7 housing",
+   "need": 1,
+   "detail": "dupont-7"
+  },
+  {
+   "part_number": "DUPONT-2X20",
+   "item": "Dupont 2.54 mm 2x20 housing",
+   "need": 1,
+   "detail": "dupont-2x20"
+  },
+  {
+   "part_number": "5263",
+   "item": "Crimp contact",
+   "need": 9,
+   "detail": "crimp"
+  },
+  {
+   "part_number": "DUPONT-F-CRIMP",
+   "item": "Crimp contact",
+   "need": 29,
+   "detail": "crimp"
+  },
+  {
+   "part_number": "PTN0.13BK",
+   "item": "Braided PET sleeve, black",
+   "need": 1,
+   "detail": "Techflex Flexo PET, 145 mm in 2 cuts (HEAD REAR:50 HEAD FACE:95)"
+  },
+  {
+   "part_number": "PTN0.25BK",
+   "item": "Braided PET sleeve, black",
+   "need": 1,
+   "detail": "Techflex Flexo PET, 195 mm in 1 cut (NECK:195)"
+  },
+  {
+   "part_number": "HEAT-SHRINK-2:1",
+   "item": "Heat shrink 2:1, assorted",
+   "need": 1,
+   "detail": "324 mm in short cuts"
+  },
+  {
+   "part_number": "FERRULE",
+   "item": "Insulated wire ferrule",
+   "need": 4,
+   "detail": "to the wire's gauge"
+  },
+  {
+   "part_number": "PLT1M-C0",
+   "item": "Cable tie",
+   "need": 24,
+   "detail": "Panduit"
+  },
+  {
+   "part_number": "ABM1M-A-C0",
+   "item": "Adhesive tie mount",
+   "need": 24,
+   "detail": "Panduit"
   }
  ],
  "included": [

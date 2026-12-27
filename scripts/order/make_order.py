@@ -64,6 +64,15 @@ def _table(head, rows):
     return "\n".join(out)
 
 
+def wiring():
+    """What to buy for the cables, from the harness itself (``open_duck.harness.purchase_rows``)."""
+    from open_duck.harness import build_harness, purchase_rows
+    from open_duck.robot import build_robot
+
+    return [dict(part_number=r["part_number"], item=r["description"], need=r["qty"], detail=r.get("spec") or "")
+            for r in purchase_rows(build_harness(build_robot())) if r["part_number"] != "SG90-LEAD"]  # on the servo
+
+
 def write_doc(path: Path, pack, included, mesh_dump: str):
     r, s = pack.root, pack.summary
     pr, by = s["print"], s["buy"]
@@ -124,6 +133,10 @@ def write_doc(path: Path, pack, included, mesh_dump: str):
     if included:
         doc += ["Not ordered (comes in another part's box): "
                 + ", ".join(f"{q}× {pn} with {w}" for pn, (q, w) in sorted(included.items())) + ".", ""]
+    doc += ["## Wiring", "",
+            "Not in the vendor lists above, and not in their total. Cut lengths per cable: `08_reports/harness/cut_list.csv`.", "",
+            _table(["PN", "Item", "Need", "Detail"],
+                   [(w["part_number"], w["item"], w["need"], w["detail"]) for w in wiring()]), ""]
     Path(path).parent.mkdir(parents=True, exist_ok=True)
     Path(path).write_text("\n".join(doc))
     print(f"→ {path}")
@@ -146,6 +159,7 @@ def write_json(path: Path, pack, included, meshes):
         parts=_rows(r / "print" / "parts.csv"),
         plates=_rows(r / "print" / "plates" / "plates_summary.csv"),
         buy=_rows(r / "buy" / "bom_by_vendor.csv"),
+        wiring=wiring(),
         included=[dict(part_number=pn, qty=q, with_=w) for pn, (q, w) in sorted(included.items())],
         findings=[dict(rule=f.rule, severity=f.severity, part=f.part, message=f.message)
                   for f in pack.findings if f.severity != "info"],

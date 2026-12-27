@@ -4,7 +4,7 @@ mass and DFA — one report.
 uv run python scripts/cad/review.py <mesh_dump.json>   (the Prototype's mesh export, see README)
 
 Each evaluator runs in its own process and this one merges their findings, so the peak memory is the heaviest
-evaluator's (clearance, about 1.7 GB), not the sum of all of them (one process went past 5 GB).
+evaluator's (clearance, about 1.7 GB) times ``--jobs``, not the sum of all of them (one process went past 5 GB).
 ``--in-process`` runs them all in this process instead.
 """
 
@@ -14,6 +14,7 @@ import json
 import resource
 import subprocess
 import tempfile
+from concurrent.futures import ThreadPoolExecutor
 
 from cadbuildr.motion.dfm import dfa_evaluator
 from types import SimpleNamespace
@@ -39,6 +40,7 @@ ap.add_argument("meshes")
 ap.add_argument("--only", default="", help="comma list of evaluators to run (default: all)")
 ap.add_argument("--report", default="", help="also write the report as Markdown here (e.g. 08_reports/review.md)")
 ap.add_argument("--save", default="", help="write the report as JSON here (what each evaluator's process returns)")
+ap.add_argument("--jobs", type=int, default=3, help="evaluators to run at the same time (each needs up to 1.7 GB)")
 ap.add_argument("--in-process", action="store_true", help="run every evaluator in this process")
 a = ap.parse_args()
 EVALUATORS = ["structure", "interference", "fits", "clearance", "sweep", "printability", "mass", "dfa", "upstream"]
@@ -155,12 +157,18 @@ def clearance_by_pair(r, ms, fits, near: float = 3.0) -> FnEvaluator:
 
 
 def run_split(keys: list[str]) -> Report:
-    """Run each evaluator in its own process (this script with ``--only K --save``) and merge their reports."""
+    """Run each evaluator in its own process (this script with ``--only K --save``), ``--jobs`` at a time, and merge
+    their reports in the order of ``keys``."""
     rep = Report()
     with tempfile.TemporaryDirectory() as tmp:
-        for k in keys:
+        def one(k):
+            cmd = [sys.executable, __file__, a.meshes, "--only", k, "--save", str(_P(tmp) / f"{k}.json")]
+            return subprocess.run(cmd).returncode
+
+        with ThreadPoolExecutor(max(1, a.jobs)) as pool:
+            codes = list(pool.map(one, keys))
+        for k, rc in zip(keys, codes):
             out = _P(tmp) / f"{k}.json"
-            rc = subprocess.run([sys.executable, __file__, a.meshes, "--only", k, "--save", str(out)]).returncode
             peak = resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss // 1024
             print(f"evaluator {k}: exit {rc}, peak so far {peak} MB", flush=True)
             if rc or not out.exists():

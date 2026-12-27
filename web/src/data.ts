@@ -21,6 +21,7 @@ export interface Site {
     plates: (Row & { image: string | null })[];
     vendors: { vendor: string; total: number; unpriced: number; lines: Row[] }[];
     buy: Row[];
+    wiring: { part_number: string; item: string; need: number; detail: string }[];
     unpriced: string[];
   };
   steps: { number: number; title: string; printed: number; bought: number; fasteners: number }[];

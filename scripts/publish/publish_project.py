@@ -18,8 +18,9 @@ from pathlib import Path
 
 from cadbuildr.motion.massprops import Printed
 from cadbuildr.motion.meshes import load_mesh_dump
-from cadbuildr.motion.project import HARDWARE, Project, ProjectLayout, assembly_steps, bom_lines
+from cadbuildr.motion.project import HARDWARE, BomLine, Project, ProjectLayout, assembly_steps, bom_lines
 
+from open_duck.harness import build_harness, purchase_rows
 from open_duck.robot import build_robot
 from open_duck.sources import SOURCES
 
@@ -38,7 +39,8 @@ asm = robot.build({}, ground=False)  # fills SOURCES
 src = dict(SOURCES)
 meshes = load_mesh_dump(a.meshes)
 out = proj.publish_manufacturing((), meshes, src)
-bom = proj.publish_bom(bom_lines(robot, src, meshes))
+wiring = [BomLine(**r) for r in purchase_rows(build_harness(build_robot()))]
+bom = proj.publish_bom([*bom_lines(robot, src, meshes), *wiring])
 steps = proj.publish_assembly(assembly_steps(robot, src))
 
 # print list: one row per printed part number (mirrored parts keep their own PN)

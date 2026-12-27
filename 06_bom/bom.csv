@@ -1,13 +1,13 @@
 item,part_number,description,qty,make,spec,material,unit_mass_g,unit_usd,ext_usd,subassembly,used_by
 1,OD-0101,"FRAME, TRUNK, LOWER",1,print,"PLA, 0.2 mm layers, 3 perimeters, 15% infill, no supports, -z face down on the plate",PLA,27.16,,,"OD-0000 ROBOT, OPEN DUCK MINI","OD-0101 FRAME, TRUNK, LOWER"
-2,OD-0102,"FRAME, TRUNK, UPPER",1,print,"PLA, 0.2 mm layers, 3 perimeters, 15% infill, supports, -z face down (floor on the bed) on the plate",PLA,48.14,,,"OD-0000 ROBOT, OPEN DUCK MINI","OD-0102 FRAME, TRUNK, UPPER"
+2,OD-0102,"FRAME, TRUNK, UPPER",1,print,"PLA, 0.2 mm layers, 3 perimeters, 15% infill, supports, -z face down (floor on the bed) on the plate",PLA,48.03,,,"OD-0000 ROBOT, OPEN DUCK MINI","OD-0102 FRAME, TRUNK, UPPER"
 3,OD-0111,"SHELL, BODY, MIDDLE BOTTOM",1,print,"PLA, 0.2 mm layers, 3 perimeters, 15% infill, no supports, -z face down on the plate",PLA,67.98,,,OD-0110 BODY SHELL ASSEMBLY,"OD-0111 SHELL, BODY, MIDDLE BOTTOM"
 4,OD-0112,"SHELL, BODY, MIDDLE TOP",1,print,"PLA, 0.2 mm layers, 3 perimeters, 15% infill, supports, +z face down on the plate",PLA,49.31,,,OD-0110 BODY SHELL ASSEMBLY,"OD-0112 SHELL, BODY, MIDDLE TOP"
 5,OD-0113,"SHELL, BODY, FRONT",1,print,"PLA, 0.2 mm layers, 3 perimeters, 15% infill, no supports, +x face down on the plate",PLA,48.75,,,OD-0110 BODY SHELL ASSEMBLY,"OD-0113 SHELL, BODY, FRONT"
 6,OD-0114,"SHELL, BODY, BACK",1,print,"PLA, 0.2 mm layers, 3 perimeters, 15% infill, no supports, -x face down on the plate",PLA,39.3,,,OD-0110 BODY SHELL ASSEMBLY,"OD-0114 SHELL, BODY, BACK"
-7,OD-0211,"BRACKET, HIP PITCH, LEFT",1,print,"PLA, 0.2 mm layers, 3 perimeters, 15% infill, no supports, +x face down (front plate on the bed) on the plate",PLA,14.6,,,"OD-0200 LEG ASSEMBLY, LEFT","OD-0211 BRACKET, HIP PITCH, LEFT"
+7,OD-0211,"BRACKET, HIP PITCH, LEFT",1,print,"PLA, 0.2 mm layers, 3 perimeters, 15% infill, no supports, +x face down (front plate on the bed) on the plate",PLA,13.94,,,"OD-0200 LEG ASSEMBLY, LEFT","OD-0211 BRACKET, HIP PITCH, LEFT"
 8,OD-0216,"COVER, THIGH, LEFT",1,print,"PLA, 0.2 mm layers, 3 perimeters, 15% infill, no supports, outer face down on the plate",PLA,40.21,,,"OD-0210 THIGH ASSEMBLY, LEFT","OD-0216 COVER, THIGH, LEFT"
-9,OD-0311,"BRACKET, HIP PITCH, RIGHT",1,print,"PLA, 0.2 mm layers, 3 perimeters, 15% infill, no supports, +x face down (front plate on the bed) on the plate",PLA,14.56,,,"OD-0300 LEG ASSEMBLY, RIGHT","OD-0311 BRACKET, HIP PITCH, RIGHT"
+9,OD-0311,"BRACKET, HIP PITCH, RIGHT",1,print,"PLA, 0.2 mm layers, 3 perimeters, 15% infill, no supports, +x face down (front plate on the bed) on the plate",PLA,13.91,,,"OD-0300 LEG ASSEMBLY, RIGHT","OD-0311 BRACKET, HIP PITCH, RIGHT"
 10,OD-0316,"COVER, THIGH, RIGHT",1,print,"PLA, 0.2 mm layers, 3 perimeters, 15% infill, no supports, outer face down on the plate",PLA,40.21,,,"OD-0310 THIGH ASSEMBLY, RIGHT","OD-0316 COVER, THIGH, RIGHT"
 11,OD-0401,"BRACKET, HIP, UPPER, LEFT HIP",1,print,"PLA, 0.2 mm layers, 3 perimeters, 15% infill, no supports, +z face down (horn plate on the bed) on the plate",PLA,6.37,,,"OD-0200 LEG ASSEMBLY, LEFT","OD-0401 BRACKET, HIP, UPPER, LEFT HIP"
 12,OD-0401,"BRACKET, HIP, UPPER, RIGHT HIP",1,print,"PLA, 0.2 mm layers, 3 perimeters, 15% infill, no supports, +z face down (horn plate on the bed) on the plate",PLA,6.37,,,"OD-0300 LEG ASSEMBLY, RIGHT","OD-0401 BRACKET, HIP, UPPER, RIGHT HIP"
@@ -25,10 +25,10 @@ item,part_number,description,qty,make,spec,material,unit_mass_g,unit_usd,ext_usd
 24,OD-0414,"PLATE, THIGH, DRIVE SIDE, RIGHT THIGH",1,print,"PLA, 0.2 mm layers, 3 perimeters, 15% infill, no supports, plate face down on the plate",PLA,5.03,,,"OD-0310 THIGH ASSEMBLY, RIGHT","OD-0414 PLATE, THIGH, DRIVE SIDE, RIGHT THIGH"
 25,OD-0415,"PLATE, THIGH, IDLER SIDE, LEFT THIGH",1,print,"PLA, 0.2 mm layers, 3 perimeters, 15% infill, no supports, plate face down on the plate",PLA,4.73,,,"OD-0210 THIGH ASSEMBLY, LEFT","OD-0415 PLATE, THIGH, IDLER SIDE, LEFT THIGH"
 26,OD-0415,"PLATE, THIGH, IDLER SIDE, RIGHT THIGH",1,print,"PLA, 0.2 mm layers, 3 perimeters, 15% infill, no supports, plate face down on the plate",PLA,4.73,,,"OD-0310 THIGH ASSEMBLY, RIGHT","OD-0415 PLATE, THIGH, IDLER SIDE, RIGHT THIGH"
-27,OD-0420,"FOOT, TOP, LEFT FOOT",1,print,"PLA, 0.2 mm layers, 3 perimeters, 15% infill, no supports, -z face down (deck on the bed), upright vertical on the plate",PLA,18.1,,,"OD-0230 FOOT ASSEMBLY, LEFT","OD-0420 FOOT, TOP, LEFT FOOT"
-28,OD-0420,"FOOT, TOP, RIGHT FOOT",1,print,"PLA, 0.2 mm layers, 3 perimeters, 15% infill, no supports, -z face down (deck on the bed), upright vertical on the plate",PLA,18.1,,,"OD-0330 FOOT ASSEMBLY, RIGHT","OD-0420 FOOT, TOP, RIGHT FOOT"
-29,OD-0421,"FOOT, SIDE, LEFT FOOT",1,print,"PLA, 0.2 mm layers, 3 perimeters, 15% infill, no supports, -z face down on the plate",PLA,10.8,,,"OD-0230 FOOT ASSEMBLY, LEFT","OD-0421 FOOT, SIDE, LEFT FOOT"
-30,OD-0421,"FOOT, SIDE, RIGHT FOOT",1,print,"PLA, 0.2 mm layers, 3 perimeters, 15% infill, no supports, -z face down on the plate",PLA,10.8,,,"OD-0330 FOOT ASSEMBLY, RIGHT","OD-0421 FOOT, SIDE, RIGHT FOOT"
+27,OD-0420,"FOOT, TOP, LEFT FOOT",1,print,"PLA, 0.2 mm layers, 3 perimeters, 15% infill, no supports, -z face down (deck on the bed), upright vertical on the plate",PLA,18.09,,,"OD-0230 FOOT ASSEMBLY, LEFT","OD-0420 FOOT, TOP, LEFT FOOT"
+28,OD-0420,"FOOT, TOP, RIGHT FOOT",1,print,"PLA, 0.2 mm layers, 3 perimeters, 15% infill, no supports, -z face down (deck on the bed), upright vertical on the plate",PLA,18.09,,,"OD-0330 FOOT ASSEMBLY, RIGHT","OD-0420 FOOT, TOP, RIGHT FOOT"
+29,OD-0421,"FOOT, SIDE, LEFT FOOT",1,print,"PLA, 0.2 mm layers, 3 perimeters, 15% infill, no supports, -z face down on the plate",PLA,10.43,,,"OD-0230 FOOT ASSEMBLY, LEFT","OD-0421 FOOT, SIDE, LEFT FOOT"
+30,OD-0421,"FOOT, SIDE, RIGHT FOOT",1,print,"PLA, 0.2 mm layers, 3 perimeters, 15% infill, no supports, -z face down on the plate",PLA,10.43,,,"OD-0330 FOOT ASSEMBLY, RIGHT","OD-0421 FOOT, SIDE, RIGHT FOOT"
 31,OD-0422,"SOLE, FOOT, LEFT FOOT",1,print,"PLA, 0.2 mm layers, 3 perimeters, 15% infill, no supports, -z face down on the plate",PLA,7.13,,,"OD-0230 FOOT ASSEMBLY, LEFT","OD-0422 SOLE, FOOT, LEFT FOOT"
 32,OD-0422,"SOLE, FOOT, RIGHT FOOT",1,print,"PLA, 0.2 mm layers, 3 perimeters, 15% infill, no supports, -z face down on the plate",PLA,7.13,,,"OD-0330 FOOT ASSEMBLY, RIGHT","OD-0422 SOLE, FOOT, RIGHT FOOT"
 33,OD-0423,"PAD, FOOT, LEFT FOOT",1,print,"TPU 95A, 0.2 mm layers, 2 perimeters, 40% infill, no supports, -z face down on the plate",TPU 95A,13.48,,,"OD-0230 FOOT ASSEMBLY, LEFT","OD-0423 PAD, FOOT, LEFT FOOT"
@@ -36,7 +36,7 @@ item,part_number,description,qty,make,spec,material,unit_mass_g,unit_usd,ext_usd
 35,OD-0501,"PLATE, NECK, DRIVE SIDE",1,print,"PLA, 0.2 mm layers, 3 perimeters, 15% infill, no supports, plate face down on the plate",PLA,4.53,,,OD-0500 NECK ASSEMBLY,"OD-0501 PLATE, NECK, DRIVE SIDE"
 36,OD-0502,"PLATE, NECK, IDLER SIDE",1,print,"PLA, 0.2 mm layers, 3 perimeters, 15% infill, no supports, plate face down on the plate",PLA,4.15,,,OD-0500 NECK ASSEMBLY,"OD-0502 PLATE, NECK, IDLER SIDE"
 37,OD-0510,"BRACKET, HEAD PITCH TO YAW",1,print,"PLA, 0.2 mm layers, 3 perimeters, 15% infill, supports, back wall (−x face) down on the plate",PLA,8.52,,,OD-0500 NECK ASSEMBLY,"OD-0510 BRACKET, HEAD PITCH TO YAW"
-38,OD-0601,"SHELL, HEAD",1,print,"PLA, 0.2 mm layers, 3 perimeters, 15% infill, supports, floor (−z face) down on the plate",PLA,145.36,,,OD-0600 HEAD ASSEMBLY,"OD-0601 SHELL, HEAD"
+38,OD-0601,"SHELL, HEAD",1,print,"PLA, 0.2 mm layers, 3 perimeters, 15% infill, supports, floor (−z face) down on the plate",PLA,145.84,,,OD-0600 HEAD ASSEMBLY,"OD-0601 SHELL, HEAD"
 39,OD-0602,"BRACKET, HEAD ROLL",1,print,"PLA, 0.2 mm layers, 3 perimeters, 15% infill, no supports, top (+z face) down on the plate",PLA,7.74,,,OD-0600 HEAD ASSEMBLY,"OD-0602 BRACKET, HEAD ROLL"
 40,OD-0610,"BRACKET, HEAD YAW TO ROLL",1,print,"PLA, 0.2 mm layers, 3 perimeters, 15% infill, supports, floor (−z face) down on the plate",PLA,14.6,,,OD-0600 HEAD ASSEMBLY,"OD-0610 BRACKET, HEAD YAW TO ROLL"
 41,OD-0621,"HOLDER, ANTENNA, LEFT",1,print,"PLA, 0.2 mm layers, 3 perimeters, 15% infill, no supports, tray floor down (posed tilted in the head: the library picks the face) on the plate",PLA,2.57,,,"OD-0620 ANTENNA ASSEMBLY, LEFT","OD-0621 HOLDER, ANTENNA, LEFT"
@@ -79,3 +79,26 @@ item,part_number,description,qty,make,spec,material,unit_mass_g,unit_usd,ext_usd
 78,SG90-SCREW-M2X8,SCREW,4,fastener,SG90-SCREW-M2X8,,0.3,0.0,0.0,(several),"SG90-SCREW-M2X8 SCREW, EAR, LEFT, 1; SG90-SCREW-M2X8 SCREW, EAR, LEFT, 2; SG90-SCREW-M2X8 SCREW, EAR, RIGHT, 1; SG90-SCREW-M2X8 SCREW, EAR, RIGHT, 2"
 79,ST-M2X10,SCREW,2,fastener,ST-M2X10,,0.4,0.04,0.08,OD-0500 NECK ASSEMBLY,"ST-M2X10 SCREW, CASE, NECK, DRIVE, 3; ST-M2X10 SCREW, CASE, NECK, DRIVE, 4"
 80,STS-SCREW-M2X8,SCREW,36,fastener,STS-SCREW-M2X8,,0.3,0.0,0.0,(several),"STS-SCREW-M2X8 SCREW, CASE, HIP ROLL, TOP, LEFT, 3; STS-SCREW-M2X8 SCREW, CASE, HIP ROLL, TOP, LEFT, 4; STS-SCREW-M2X8 SCREW, CASE, HIP ROLL, BOTTOM, LEFT, 3; STS-SCREW-M2X8 SCREW, CASE, HIP ROLL, BOTTOM, LEFT, 4; STS-SCREW-M2X8 SCREW, CASE, HIP PITCH, LEFT, 3; STS-SCREW-M2X8 SCREW, CASE, HIP PITCH, LEFT, 4; STS-SCREW-M2X8 SCREW, CASE, THIGH, LEFT, DRIVE, 3; STS-SCREW-M2X8 SCREW, CASE, THIGH, LEFT, DRIVE, 4; STS-SCREW-M2X8 SCREW, CASE, THIGH, LEFT, IDLER, 3; STS-SCREW-M2X8 SCREW, CASE, THIGH, LEFT, IDLER, 4; STS-SCREW-M2X8 SCREW, CASE, SHIN, LEFT, DRIVE, 3; STS-SCREW-M2X8 SCREW, CASE, SHIN, LEFT, DRIVE, 4; STS-SCREW-M2X8 SCREW, CASE, SHIN, LEFT, IDLER, 3; STS-SCREW-M2X8 SCREW, CASE, SHIN, LEFT, IDLER, 4; STS-SCREW-M2X8 SCREW, CASE, HIP ROLL, TOP, RIGHT, 3; STS-SCREW-M2X8 SCREW, CASE, HIP ROLL, TOP, RIGHT, 4; STS-SCREW-M2X8 SCREW, CASE, HIP ROLL, BOTTOM, RIGHT, 3; STS-SCREW-M2X8 SCREW, CASE, HIP ROLL, BOTTOM, RIGHT, 4; STS-SCREW-M2X8 SCREW, CASE, HIP PITCH, RIGHT, 3; STS-SCREW-M2X8 SCREW, CASE, HIP PITCH, RIGHT, 4; STS-SCREW-M2X8 SCREW, CASE, THIGH, RIGHT, DRIVE, 3; STS-SCREW-M2X8 SCREW, CASE, THIGH, RIGHT, DRIVE, 4; STS-SCREW-M2X8 SCREW, CASE, THIGH, RIGHT, IDLER, 3; STS-SCREW-M2X8 SCREW, CASE, THIGH, RIGHT, IDLER, 4; STS-SCREW-M2X8 SCREW, CASE, SHIN, RIGHT, DRIVE, 3; STS-SCREW-M2X8 SCREW, CASE, SHIN, RIGHT, DRIVE, 4; STS-SCREW-M2X8 SCREW, CASE, SHIN, RIGHT, IDLER, 3; STS-SCREW-M2X8 SCREW, CASE, SHIN, RIGHT, IDLER, 4; STS-SCREW-M2X8 SCREW, CASE, NECK, IDLER, 3; STS-SCREW-M2X8 SCREW, CASE, NECK, IDLER, 4; STS-SCREW-M2X8 SCREW, CASE, HEAD YAW, TOP, 3; STS-SCREW-M2X8 SCREW, CASE, HEAD YAW, TOP, 4; STS-SCREW-M2X8 SCREW, CASE, HEAD YAW, BOTTOM, 3; STS-SCREW-M2X8 SCREW, CASE, HEAD YAW, BOTTOM, 4; STS-SCREW-M2X8 SCREW, CASE, HEAD ROLL, 3; STS-SCREW-M2X8 SCREW, CASE, HEAD ROLL, 4"
+81,WIRE-3C-24AWG-RIBBON,servo-3c-awg24 cable,1,buy,0.5 m for 3 cuts (BUS-Y:50 BUS-N1:130 BUS-R1:115),,,0.6,0.6,"OD-0900 HARNESS, OPEN DUCK",
+82,SIL-18AWG-PAIR,silicone-2c-awg18 cable,1,buy,0.5 m for 3 cuts (PWR-BAT:45 PWR-BMS:95 PWR-SERVO:65),,,1.0,1.0,"OD-0900 HARNESS, OPEN DUCK",
+83,SIL-20AWG-PAIR,silicone-2c-awg20 cable,1,buy,1.0 m for 2 cuts (PWR-CHG:15 PWR-HEAD:460),,,0.8,0.8,"OD-0900 HARNESS, OPEN DUCK",
+84,SIL-22AWG-PAIR,silicone-2c-awg22 cable,1,buy,0.5 m for 1 cuts (PWR-PI:115),,,0.7,0.7,"OD-0900 HARNESS, OPEN DUCK",
+85,hookup-5c-awg28,hookup-5c-awg28 cable,1,buy,0.5 m for 2 cuts (AMP:205 MIC:165),,,,,"OD-0900 HARNESS, OPEN DUCK",
+86,UL1007-28AWG-2C,hookup-2c-awg28 cable,2,buy,2.0 m for 5 cuts (SPK:105 EYE-L:75 FOOT-L:680 EYE-R:165 FOOT-R:720),,,0.25,0.5,"OD-0900 HARNESS, OPEN DUCK",
+87,FFC-22P-0.5-200MM,FFC 22-pin 0.5 mm (Pi Zero camera),1,buy,FFC-22P-0.5-200MM,,,2.5,2.5,"OD-0900 HARNESS, OPEN DUCK",
+88,FT-5264-3P-100MM,"Feetech bus servo lead, 5264-3P both ends",6,buy,FT-5264-3P-100MM,,,1.0,6.0,"OD-0900 HARNESS, OPEN DUCK",
+89,FT-5264-3P-150MM,"Feetech bus servo lead, 5264-3P both ends",6,buy,FT-5264-3P-150MM,,,1.0,6.0,"OD-0900 HARNESS, OPEN DUCK",
+90,SG90-LEAD,"SG90 servo lead 250 mm, JR 3P female",2,buy,SG90-LEAD,,,0.0,0.0,"OD-0900 HARNESS, OPEN DUCK",
+91,STEMMA-QT-400MM,"STEMMA QT / Qwiic cable, JST SH 4P",1,buy,STEMMA-QT-400MM,,,1.0,1.0,"OD-0900 HARNESS, OPEN DUCK",
+92,USB-MICRO-CABLE-500MM,USB micro-B cable,1,buy,USB-MICRO-CABLE-500MM,,,3.0,3.0,"OD-0900 HARNESS, OPEN DUCK",
+93,50-37-5033,"Feetech bus servo plug, Molex 5264 3P 2.5 mm",3,buy,feetech-3p,,,0.05,0.15,"OD-0900 HARNESS, OPEN DUCK",
+94,DUPONT-1X7,Dupont 2.54 mm 1x7 housing,1,buy,dupont-7,,,0.03,0.03,"OD-0900 HARNESS, OPEN DUCK",
+95,DUPONT-2X20,Dupont 2.54 mm 2x20 housing,1,buy,dupont-2x20,,,0.6,0.6,"OD-0900 HARNESS, OPEN DUCK",
+96,5263,Crimp contact,9,buy,crimp,,,0.02,0.18,"OD-0900 HARNESS, OPEN DUCK",
+97,DUPONT-F-CRIMP,Crimp contact,29,buy,crimp,,,0.01,0.29,"OD-0900 HARNESS, OPEN DUCK",
+98,PTN0.13BK,"Braided PET sleeve, black",1,buy,"Techflex Flexo PET, 145 mm in 2 cuts (HEAD REAR:50 HEAD FACE:95)",,,,,"OD-0900 HARNESS, OPEN DUCK",
+99,PTN0.25BK,"Braided PET sleeve, black",1,buy,"Techflex Flexo PET, 195 mm in 1 cut (NECK:195)",,,,,"OD-0900 HARNESS, OPEN DUCK",
+100,HEAT-SHRINK-2:1,"Heat shrink 2:1, assorted",1,buy,324 mm in short cuts,,,,,"OD-0900 HARNESS, OPEN DUCK",
+101,FERRULE,Insulated wire ferrule,4,buy,to the wire's gauge,,,,,"OD-0900 HARNESS, OPEN DUCK",
+102,PLT1M-C0,Cable tie,24,buy,Panduit,,,,,"OD-0900 HARNESS, OPEN DUCK",
+103,ABM1M-A-C0,Adhesive tie mount,24,buy,Panduit,,,,,"OD-0900 HARNESS, OPEN DUCK",

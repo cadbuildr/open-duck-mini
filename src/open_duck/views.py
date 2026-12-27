@@ -9,6 +9,7 @@ import re
 
 from cadbuildr.foundation import Assembly, StringParameter
 
+from open_duck.harness import NECK_RUNS, attach, build_harness
 from open_duck.robot import build_robot
 
 # Hardware hidden inside the printed parts (heat-set inserts, screws, nuts, washers, the boards in the trunk): left out
@@ -24,10 +25,23 @@ INSIDE = ("body_electronics", "head_electronics", "battery", "trunk", "antenna_m
 INSIDE_PARTS = re.compile(r"^(OD-0602 |6804ZZ BEARING, HEAD ROLL|STS3215 SERVO, HEAD ROLL|LED-1W |LED-REFLECTOR-20 )")
 
 
+def light_harness(robot):
+    """The harness with six-sided wires, so the views stay small enough to load on the project page."""
+    bus = build_harness(robot)
+    bus.facets = 6
+    return bus
+
+
+def wired_robot():
+    """``build_robot()`` with the harness on it: every cable, plug, sleeve and tie rides its link."""
+    robot = build_robot()
+    return attach(robot, light_harness(robot))
+
+
 def display_robot(show_fasteners: bool = True):
     """``build_robot()`` optionally with hidden hardware dropped from every link (display only: use ``links_assembly``,
     since ``Robot.build`` chains parts through anchors on some of the dropped ones). Fasteners are included by default."""
-    robot = build_robot()
+    robot = wired_robot()
     if not show_fasteners:
         for link in robot.links.values():
             make = link.make
@@ -36,26 +50,16 @@ def display_robot(show_fasteners: bool = True):
 
 
 # Parts inside `INSIDE` links that are nevertheless visible from outside the closed shells (e.g. the four
-# bulkhead M3 screws seated on the outer side walls of OD-0114 SHELL, BODY, BACK, and the power switch poking
-# through its top slot): keep these in the whole-duck exterior views so exterior holes are never shown empty.
-EXTERIOR_FROM_INSIDE = re.compile(r"^(ISO4762-.*BULKHEAD|SW-SLIDE\b)")
+# bulkhead M3 screws seated on the outer side walls of OD-0114 SHELL, BODY, BACK, the power switch poking through its
+# top slot, and the camera behind the hole in the face): keep these in the whole-duck exterior views so exterior holes
+# are never shown empty.
+EXTERIOR_FROM_INSIDE = re.compile(r"^(ISO4762-.*BULKHEAD|SW-SLIDE\b|OV5647-ZERO )")
 
 
 def duck_assembly(name: str, turn_deg: float, show_fasteners: bool = True) -> Assembly:
     """The whole duck at rest (including visible fasteners by default) without the links closed inside the shells
     (``INSIDE``), feet on the grid, turned ``turn_deg`` about z."""
-    robot = build_robot()
-    ground = robot.fk({}, ground=True)[robot.base.name].t
-    asm = links_assembly(name, [k for k in robot.links if k not in INSIDE], turn_deg=0.0, drop=INSIDE_PARTS,
-                         show_fasteners=show_fasteners)
-    if show_fasteners:
-        for link_name in INSIDE:
-            for part in robot.links[link_name].make():
-                if EXTERIOR_FROM_INSIDE.match(part.name.value):
-                    asm.add_component(part)
-    asm.translate(list(ground))
-    asm.rotate_deg(turn_deg, [0.0, 0.0, 1.0])
-    return asm
+    return posed_duck(name, {}, turn_deg, show_fasteners)
 
 
 def links_assembly(name: str, links: list[str], turn_deg: float = -90.0, drop: re.Pattern | None = None,
@@ -73,18 +77,21 @@ def links_assembly(name: str, links: list[str], turn_deg: float = -90.0, drop: r
     return asm
 
 
-def posed_duck(name: str, pose: dict[str, float], turn_deg: float = -90.0) -> Assembly:
-    """The duck from outside in ``pose`` (joint → rad, inside the joint limits), its lowest foot on the grid. Same parts
-    as ``duck_assembly``; every link is its own sub-assembly, placed by the robot's forward kinematics."""
+def posed_duck(name: str, pose: dict[str, float], turn_deg: float = -90.0, show_fasteners: bool = True) -> Assembly:
+    """The duck from outside in ``pose`` (joint → rad, inside the joint limits), its lowest foot on the grid. Every link
+    is its own sub-assembly, placed by the robot's forward kinematics; the harness is drawn for the pose
+    (``Harness.posed``), one unbroken cable from plug to plug. Cable pieces that ride their links, as in the simulation,
+    would show a cut at every joint that turns."""
     robot = build_robot()
     placed = robot.fk(pose, ground=True)
     asm = Assembly()
     asm.name = StringParameter(value=name)
     for link_name, link in robot.links.items():
         if link_name in INSIDE:
-            parts = [p for p in link.make() if EXTERIOR_FROM_INSIDE.match(p.name.value)]
+            parts = [p for p in link.make() if show_fasteners and EXTERIOR_FROM_INSIDE.match(p.name.value)]
         else:
-            parts = [p for p in link.make() if not INSIDE_PARTS.match(p.name.value)]
+            parts = [p for p in link.make() if not INSIDE_PARTS.match(p.name.value)
+                     and (show_fasteners or not HIDDEN.match(p.name.value))]
         if not parts:
             continue
         sub = Assembly()
@@ -97,6 +104,18 @@ def posed_duck(name: str, pose: dict[str, float], turn_deg: float = -90.0) -> As
             sub.rotate(angle, axis)
         sub.translate(list(tf.t))
         asm.add_component(sub)
+    bus = light_harness(robot)
+    closed = {*INSIDE, "head", None}
+    # Not seen from outside: the cables closed inside the shells, and those inside the neck's braided sleeve. The foot
+    # leads start inside the HEAD REAR sleeve, so it stays.
+    bus.runs = [r for r in bus.runs if r.name in ("NECK", "HEAD REAR", "BUS-N1", "BUS-L1", "BUS-R1", "FOOT-L", "FOOT-R")
+                or not (closed.issuperset(r.links) or r.name in NECK_RUNS)]
+    bus.ties = [t for t in bus.ties if t.link not in closed]
+    bus.housings = [h for h in bus.housings if h.link not in closed]
+    cables = bus.posed(robot, pose)
+    # posed() stands the robot on its base link; the parts above stand on the grid
+    cables.translate([g - b for g, b in zip(placed[robot.base.name].t, robot.fk(pose)[robot.base.name].t)])
+    asm.add_component(cables)
     asm.rotate_deg(turn_deg, [0.0, 0.0, 1.0])
     return asm
 
@@ -114,7 +133,7 @@ SHELLS = re.compile(r"^OD-\d{4} (SHELL|COVER)\b")
 
 def open_duck(name: str, turn_deg: float = -90.0) -> Assembly:
     """The duck at rest without its shells: frames, servos, battery, boards and speaker where they sit in the robot."""
-    robot = build_robot()
+    robot = wired_robot()
     lift = robot.fk({}, ground=True)[robot.base.name].t
     asm = Assembly()
     asm.name = StringParameter(value=name)

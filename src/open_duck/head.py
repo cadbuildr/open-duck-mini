@@ -16,8 +16,8 @@ from cadbuildr.motion.fasteners import Site
 from open_duck import purchased as buy
 from open_duck.features import box, horn_holes, insert_boss, new_part, place_local, quat_from_axes
 from open_duck.leg import _case_screws, _horn_screws
-from open_duck.params import (BEARING, COLOR, FDM, HEAD, HEAD_BEARING_X, HEAD_FACES, JOINTS, SERVOS, STS,
-                              mount_hole)
+from open_duck.params import (BEARING, COLOR, FDM, HEAD, HEAD_BEARING_X, HEAD_BEVEL, HEAD_TIE, JOINTS, SERVOS, STS, head_knee,
+                              head_outline, mount_hole)
 from open_duck.sources import PLA15, bought, printed
 
 YAW, ROLL = SERVOS["head_yaw"], SERVOS["head_roll"]
@@ -91,42 +91,27 @@ CAMERA = (101.0, RY, 190.0)
 ROOF_SCREWS = ((46.0, 27.5), (46.0, -27.5), (76.0, 27.5), (76.0, -27.5))  # roll bracket lugs (upstream)
 
 
-def head_outline(z, inset=0.0):
-    """Half outline of the head at height ``z``: front corner, cheek corner, back corner (x, y >= 0). ``inset`` moves the
-    walls in, in plan, and the sloped crown down by as much."""
-    f, dz = HEAD_FACES, z - HEAD_FACES["z_ref"]
-    a, b, c = f["side"]
-    a -= inset * math.hypot(1.0, b)
-    cheek = f["cheek_y"][0] + f["cheek_y"][1] * dz - inset
-    x0, z0, k = f["crown"]
-    back = max(f["back_x"][0] + f["back_x"][1] * dz + inset, x0 + k * (z + inset - z0))
-    return [(HEAD["front_x"] - inset, cheek), ((cheek - a - c * dz) / b, cheek), (back, a + b * back + c * dz)]
-
-
-def _crown_z(inset=0.0):
-    """Height where the sloped crown meets the back wall."""
-    (xb, m), (x0, z0, k), zr = HEAD_FACES["back_x"], HEAD_FACES["crown"], HEAD_FACES["z_ref"]
-    return (xb + inset - m * zr - x0 - k * (inset - z0)) / (k - m)
-
-
-def _skin(part, z_bottom, z_top, inset=0.0, cut=False):
-    """Ruled loft of the head's flat walls. The corners move linearly between the three sections, so every face is an
-    exact plane."""
+def _skin(part, z0, z1, inset, bevel=0.0, cut=False):
+    """The head between two heights, its faces moved in by ``inset``: a ruled loft through outlines with the same
+    corners, one where the back wall meets the sloped back, so every face is flat."""
+    levels = [(z0, 0.0), (head_knee(inset), 0.0), (z1, 0.0)]
+    if bevel:
+        levels = [(z0, bevel), (z0 + bevel, 0.0), levels[1], (z1 - bevel, 0.0), (z1, bevel)]
     shapes, sks = [], []
-    for z in (z_bottom, _crown_z(inset), z_top):
-        half = head_outline(z, inset)
+    for z, b in levels:
         sk = Sketch(part.xy().get_parallel_plane(z))
-        P = [Point(sk, x, y) for x, y in half + [(x, -y) for x, y in reversed(half)]]
-        shapes.append(Polygon(lines=[Line(P[i], P[(i + 1) % len(P)]) for i in range(len(P))]))
+        half = head_outline(z, inset, b)
+        P = [Point(sk, x, -y) for x, y in half] + [Point(sk, x, y) for x, y in reversed(half)]
+        shapes.append(Polygon(lines=[Line(P[k], P[(k + 1) % len(P)]) for k in range(len(P))]))
         sks.append(sk)
     part.add_operation(Loft(shapes=shapes, sketchs=sks, ruled=True, cut=cut))
 
 
 def shell():
     p = new_part("OD-0601 SHELL, HEAD")
-    # solid outer skin minus the inner skin: floor and crown come out closed, walls ~2.4 normal to the surface
-    _skin(p, FLOOR[0], TOP)
-    _skin(p, FLOOR_TOP, TOP - WALL, inset=WALL, cut=True)
+    # solid outer skin minus the inner skin: floor and crown come out closed, walls 2.4 normal to the surface
+    _skin(p, FLOOR[0], TOP, 0.0, bevel=HEAD_BEVEL)
+    _skin(p, FLOOR_TOP, TOP - WALL, WALL, cut=True)
     # floor opening, eye / camera / projector openings in the flat face
     box(p, (OPENING[0][0], OPENING[0][1], FLOOR[0] - 1), (OPENING[1][0], OPENING[1][1], FLOOR_TOP + 1), cut=True, r=8.0)
     for x, y, z in EYES:
@@ -151,6 +136,9 @@ def shell():
     for x, y in BOARD_HOLES:  # amp + mic standoffs on the floor (M2.5 self-tapping)
         geom.cyl(p, (x, y, 0), 2, 2.2, FLOOR_TOP - 0.01, FLOOR_TOP + BOARD_STANDOFF)
         geom.cyl(p, (x, y, 0), 2, 1.1, FLOOR_TOP + BOARD_STANDOFF - 4.0, FLOOR_TOP + BOARD_STANDOFF + 0.1, cut=True)
+    # plate for the neck sleeve's tie mount
+    (x0, x1), (y0, y1) = HEAD_TIE["x"], HEAD_TIE["y"]
+    box(p, (x0, y0, FLOOR_TOP - 0.01), (x1, y1, HEAD_TIE["top"]))
     printed(p.name.value, PLA15, orientation="floor (−z face) down", supports=True)
     return p
 
@@ -348,7 +336,8 @@ def _compose(part, q, t):
 # ============================================================================================ head electronics
 PI_C = (35.55, 47.5)  # upstream Pi Zero 2 W centre (x, y); board under the crown, components down
 PI_Z = (221.8, 225.9)
-AMP_C, MIC_C = (86.0, -51.0), (86.0, -23.0)  # small breakouts on standoffs: their header pins hang below
+AMP_C, MIC_C = (86.0, -51.0), (86.0, -23.0)  # small breakouts on standoffs; the amp's header pins point up, so a plug fits
+AMP_HEADER, MIC_PADS = -6.985, -3.81  # y of the row of pins or pads from the board's centre (2.54 mm from the edge)
 BOARD_STANDOFF = 6.6  # amp / mic header pins hang 2.2 below the boards: 0.4 over the floor
 PI_AXES = ((-1, 0, 0), (0, 0, -1))  # Pi placement (x, z): its holes come from the library model
 BOARD_AXES = ((1, 0, 0), (0, 0, 1))  # amp and mic placement (x, z)
@@ -356,7 +345,7 @@ BOARD_AXES = ((1, 0, 0), (0, 0, 1))  # amp and mic placement (x, z)
 
 def _holes():
     import cadbuildr.electronics as E
-    from cadbuildr.electronics.boards.raspberry_pi_zero import RaspberryPiZero2W
+    from cadbuildr.vendors.raspberrypi import RaspberryPiZero2W
 
     from open_duck.features import board_holes
 
@@ -369,7 +358,8 @@ BOARD_HOLES, PI_HOLES = _holes()  # Adafruit 3006 / 3421 mount_1, mount_2; Pi Ze
 
 def head_electronics():
     import cadbuildr.electronics as E
-    from cadbuildr.electronics.boards.raspberry_pi_zero import RaspberryPiZero2W
+    from cadbuildr.electronics.components import PinHeader
+    from cadbuildr.vendors.raspberrypi import RaspberryPiZero2W
     from cadbuildr.robotics import CameraModule
 
     pi = buy.lib(RaspberryPiZero2W(), "RPI-ZERO-2W", "BOARD, COMPUTE")
@@ -391,7 +381,11 @@ def head_electronics():
     out.append(place_local(spk, (76.0, 54.0, FLOOR_TOP + 20.0), (1, 0, 0), (0, 0, 1)))
     for cls, pn, noun, (cx, cy) in ((E.AudioAmplifier, "ADA-3006", "BOARD, AUDIO AMP", AMP_C),
                                     (E.I2SMicrophone, "ADA-3421", "BOARD, MICROPHONE", MIC_C)):
-        b = buy.lib(cls("MAX98357A") if cls is E.AudioAmplifier else cls(), pn, noun)
+        amp = cls is E.AudioAmplifier
+        board = cls("MAX98357A", headers=False) if amp else cls(headers=False)
+        if amp:  # the microphone sits under an eye, with no room for a plug: its wires are soldered to the board
+            board.place(PinHeader(positions=7), ref="J1", x=0.0, y=AMP_HEADER)
+        b = buy.lib(board, pn, noun)
         out.append(place_local(b, (cx, cy, FLOOR_TOP + BOARD_STANDOFF), *BOARD_AXES))
     return out
 

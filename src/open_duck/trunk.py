@@ -90,7 +90,7 @@ def frame_upper():
         box(p, (c["back"], ya, z0), (yaw_lo[0] + 32.3, yb, floor[1]))
         box(p, (c["back"], ya, z0), (yaw_lo[0] + 0.01, yb, z1))
         box(p, (c["back"], ya, YAW_LID[0]), (yaw_lo[0] + 32.3, yb, z1))
-        box(p, (-36.5, s_ * 25.7 if s_ > 0 else -44.2, YAW_LID[0] - 0.1), (-30.0, 44.2 if s_ > 0 else -25.7, z1 + 0.1),
+        box(p, (-37.0, 24.4 if s_ > 0 else -45.6, YAW_LID[0] - 0.1), (-29.4, 45.6 if s_ > 0 else -24.4, z1 + 0.1),
             cut=True)  # cable slot in the lid
     for s_ in (-1, 1):  # neck servo side walls
         ya, yb = sorted((s_ * c["neck_wall"][0], s_ * c["y"]))

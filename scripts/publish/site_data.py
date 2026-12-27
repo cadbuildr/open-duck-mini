@@ -58,16 +58,16 @@ def design() -> dict:
 
 
 def harness() -> dict:
-    from open_duck.harness import build_harness
+    from open_duck.harness import TRUNKS, build_harness, purchase_rows
     from open_duck.robot import build_robot
 
     bus = build_harness(build_robot())
     with tempfile.TemporaryDirectory() as d:
         bus.write(d)
-        cables = rows(Path(d) / "cables.csv")
+        cables = [c for c in rows(Path(d) / "cables.csv") if c["run"] not in TRUNKS]  # sleeves are not cables
         cut = rows(Path(d) / "cut_list.csv")
         conns = rows(Path(d) / "connectors.csv")
-        hbom = rows(Path(d) / "harness_bom.csv")
+    hbom = purchase_rows(bus)
     groups = defaultdict(list)
     for c in cables:
         groups[c["run"].split("-")[0]].append(c)
