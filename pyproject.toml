@@ -16,7 +16,7 @@ dependencies = [
     "cadbuildr-stdlib",
     "cadbuildr-bom>=0.3,<0.4",  # PyPI: its git tag pins foundation 0.4.1, the Adafruit boards need 0.4.2
     "cadbuildr-fabrication",
-    "cadbuildr-vendor-feetech",
+    "cadbuildr-vendor-feetech==0.2.1",
     # the boards, which left electronics after 0.5: the CADbuildr package index
     "cadbuildr-vendor-raspberrypi>=0.2,<0.3",
     "cadbuildr-vendor-adafruit>=0.4,<0.5",
@@ -108,7 +108,7 @@ cadbuildr-motion = { git = "https://github.com/cadbuildr/motion", tag = "v0.0.2"
 cadbuildr-robotics = { git = "https://github.com/cadbuildr/robotics", tag = "v0.1.0" }
 cadbuildr-fabrication = { git = "https://github.com/cadbuildr/fabrication", tag = "v0.1.0" }
 # FEETECH parts (STS3215 case, horn, mounting pilots and mount interfaces)
-cadbuildr-vendor-feetech = { git = "https://hub.cadbuildr.com/git/cadbuildr/vendor-feetech.git", tag = "v0.2.1" }
+cadbuildr-vendor-feetech = { index = "cadbuildr-hub" }
 cadbuildr-stdlib = { git = "https://github.com/cadbuildr/stdlib", tag = "v0.6.1" }
 cadbuildr-electronics = { git = "https://github.com/cadbuildr/electronics", tag = "v0.7.8" }
 cadbuildr-vendor-raspberrypi = { index = "cadbuildr-hub" }

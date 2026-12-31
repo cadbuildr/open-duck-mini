@@ -1,5 +1,5 @@
 version = 1
-revision = 2
+revision = 3
 requires-python = ">=3.11"
 resolution-markers = [
     "python_full_version >= '3.12'",
@@ -88,7 +88,7 @@ dependencies = [
 [[package]]
 name = "cadbuildr-vendor-adafruit"
 version = "0.4.0"
-source = { registry = "https://hub.cadbuildr.com/pypi/cadbuildr/simple" }
+source = { registry = "https://hub.cadbuildr.com/pypi/cadbuildr/simple/" }
 dependencies = [
     { name = "cadbuildr-electronics" },
     { name = "cadbuildr-foundation" },
@@ -103,17 +103,20 @@ wheels = [
 [[package]]
 name = "cadbuildr-vendor-feetech"
 version = "0.2.1"
-source = { git = "https://hub.cadbuildr.com/git/cadbuildr/vendor-feetech.git?tag=v0.2.1#3324f94e3bd12c35eb539c453fadcff5586907e0" }
+source = { registry = "https://hub.cadbuildr.com/pypi/cadbuildr/simple/" }
 dependencies = [
     { name = "cadbuildr-foundation" },
     { name = "cadbuildr-robotics" },
     { name = "cadbuildr-stdlib" },
 ]
+wheels = [
+    { url = "https://hub.cadbuildr.com/pypi/cadbuildr/vendor-feetech/files/9bcc522116ecc479d14fba46b4d6a8b9782fe1f0b6f7f013d4d9aad0a08c6680/cadbuildr_vendor_feetech-0.2.1-py3-none-any.whl", hash = "sha256:9bcc522116ecc479d14fba46b4d6a8b9782fe1f0b6f7f013d4d9aad0a08c6680" },
+]
 
 [[package]]
 name = "cadbuildr-vendor-raspberrypi"
 version = "0.2.0"
-source = { registry = "https://hub.cadbuildr.com/pypi/cadbuildr/simple" }
+source = { registry = "https://hub.cadbuildr.com/pypi/cadbuildr/simple/" }
 dependencies = [
     { name = "cadbuildr-electronics" },
     { name = "cadbuildr-foundation" },
@@ -126,7 +129,7 @@ wheels = [
 [[package]]
 name = "cadbuildr-vendor-waveshare"
 version = "0.2.1"
-source = { registry = "https://hub.cadbuildr.com/pypi/cadbuildr/simple" }
+source = { registry = "https://hub.cadbuildr.com/pypi/cadbuildr/simple/" }
 dependencies = [
     { name = "cadbuildr-electronics" },
     { name = "cadbuildr-foundation" },
@@ -738,10 +741,10 @@ requires-dist = [
     { name = "cadbuildr-motion", git = "https://github.com/cadbuildr/motion?tag=v0.0.2" },
     { name = "cadbuildr-robotics", git = "https://github.com/cadbuildr/robotics?tag=v0.1.0" },
     { name = "cadbuildr-stdlib", git = "https://github.com/cadbuildr/stdlib?tag=v0.6.1" },
-    { name = "cadbuildr-vendor-adafruit", specifier = ">=0.4,<0.5", index = "https://hub.cadbuildr.com/pypi/cadbuildr/simple" },
-    { name = "cadbuildr-vendor-feetech", git = "https://hub.cadbuildr.com/git/cadbuildr/vendor-feetech.git?tag=v0.2.1" },
-    { name = "cadbuildr-vendor-raspberrypi", specifier = ">=0.2,<0.3", index = "https://hub.cadbuildr.com/pypi/cadbuildr/simple" },
-    { name = "cadbuildr-vendor-waveshare", specifier = ">=0.2,<0.3", index = "https://hub.cadbuildr.com/pypi/cadbuildr/simple" },
+    { name = "cadbuildr-vendor-adafruit", specifier = ">=0.4,<0.5", index = "https://hub.cadbuildr.com/pypi/cadbuildr/simple/" },
+    { name = "cadbuildr-vendor-feetech", specifier = "==0.2.1", index = "https://hub.cadbuildr.com/pypi/cadbuildr/simple/" },
+    { name = "cadbuildr-vendor-raspberrypi", specifier = ">=0.2,<0.3", index = "https://hub.cadbuildr.com/pypi/cadbuildr/simple/" },
+    { name = "cadbuildr-vendor-waveshare", specifier = ">=0.2,<0.3", index = "https://hub.cadbuildr.com/pypi/cadbuildr/simple/" },
     { name = "libigl", marker = "extra == 'checks'" },
     { name = "manifold3d", marker = "extra == 'checks'" },
     { name = "mujoco", marker = "extra == 'sim'", specifier = ">=3.2" },
